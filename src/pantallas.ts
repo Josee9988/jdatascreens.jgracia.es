@@ -34,6 +34,8 @@ export interface Estado {
   /** Solo JData Race: segundos por delante de la meta y tiempo final. */
   adelanto: number;
   final: string;
+  /** Pantalla que entra por encima, con una ola que sube: `q` de 0 a 1. */
+  entra?: {diseno: Diseno; q: number};
   /** Dato señalado: los demás bajan de intensidad según `fuerza`. */
   foco: Parte | null;
   fuerza: number;
@@ -61,6 +63,25 @@ class Lienzo {
     this.c.globalAlpha = 1;
     this.c.fillStyle = NEGRO;
     this.c.fillRect(0, 0, 360, 360);
+  }
+
+  /** Lo que se dibuja en `dentro` solo se ve por debajo de la ola. */
+  bajoLaOla(q: number, dentro: () => void) {
+    const c = this.c, y = (x: number) => 385 - 410 * q + 14 * Math.sin(x / 38 + q * 9);
+    c.save();
+    c.beginPath();
+    c.moveTo(0, 360);
+    for (let x = 0; x <= 360; x += 6) c.lineTo(x, y(x));
+    c.lineTo(360, 360);
+    c.clip();
+    dentro();
+    c.restore();
+    c.globalAlpha = 1;
+    c.beginPath();
+    for (let x = 0; x <= 360; x += 6) c.lineTo(x, y(x));
+    c.lineWidth = 5;
+    c.strokeStyle = ZONAS[zonaDe(this.estado.pulso)];
+    c.stroke();
   }
 
   /** Filo negro: el cristal repite el último píxel fuera de la pantalla. */
@@ -290,6 +311,13 @@ export function creaPantalla(canvas: HTMLCanvasElement) {
   return (e: Estado) => {
     lienzo.empieza(e);
     DISENOS[e.diseno](lienzo, e);
+    if (e.entra) {
+      const {diseno, q} = e.entra;
+      lienzo.bajoLaOla(q, () => {
+        lienzo.empieza(e);
+        DISENOS[diseno](lienzo, e);
+      });
+    }
     lienzo.borde();
   };
 }

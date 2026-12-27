@@ -1,7 +1,7 @@
 // La versión en 3D: une el scroll, el reloj, los nombres de los datos y el reparto del espacio.
 import {Color} from 'three';
 import {eligeDatos, huecos, reloj, repasa, valores} from './datos';
-import {adelanto, diseno, ESCENAS, FIJA, luz, pose, pulso, suave, type Encaje} from './guion';
+import {adelanto, diseno, ESCENAS, FIJA, luz, ola, pose, pulso, suave, type Encaje} from './guion';
 import {ingles} from './idioma';
 import {anguloZona, creaPantalla, HUECOS_DE_FABRICA, type Estado, type Parte} from './pantallas';
 import {creaReloj, type Reloj} from './reloj';
@@ -184,7 +184,7 @@ export async function arranca(fija: () => void) {
     if (!pausa) vida += dt;
 
     const entra = 1 - (1 - Math.max(0, Math.min(1, (ahora - empieza) / 1500))) ** 4;
-    const p = pulso(t) + .006 * Math.sin(vida * 1.1), tipo = diseno(t), enDatos = t > 4.7 && t < 5.75;
+    const p = pulso(t) + .006 * Math.sin(vida * 1.1), sube = ola(t), cambia = sube > 0 && sube < 1, tipo = cambia ? 'marea' : diseno(t), enDatos = t > 4.8 && t < 5.75;
     if (enDatos && !pausa) repasa(ahora);
 
     const señal = m.compacto ? focoMovil(t) : {foco: null, fuerza: 0};
@@ -192,9 +192,10 @@ export async function arranca(fija: () => void) {
     const estado: Estado = {
       diseno: tipo, pulso: p, valores: valores(seg, tipo === 'carrera'), huecos: enDatos ? huecos : HUECOS_DE_FABRICA,
       adelanto: adelanto(t), final: reloj(5400 - adelanto(t) * 1.7), ...señal,
+      ...(cambia && {entra: {diseno: 'calles', q: sube}}),
     };
-    const huella = [tipo, Math.round(p * 600), Math.floor(seg), estado.valores.distancia, Math.round(estado.adelanto), señal.foco, señal.fuerza.toFixed(1), ...Object.values(estado.huecos)].join();
-    if (huella !== anterior && ahora - dibujada > 45) { // subir la textura es lo más caro: unas 20 veces por segundo bastan
+    const huella = [tipo, Math.round(p * 600), Math.floor(seg), estado.valores.distancia, Math.round(estado.adelanto), señal.foco, señal.fuerza.toFixed(1), sube.toFixed(3), ...Object.values(estado.huecos)].join();
+    if (huella !== anterior && ahora - dibujada > (cambia ? 15 : 45)) { // subir la textura es lo más caro: unas 20 veces por segundo bastan
       dibujada = ahora;
       anterior = huella;
       dibuja(estado);
