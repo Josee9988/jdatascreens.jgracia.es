@@ -1,0 +1,1 @@
+import{a,l as r,n,t}from"./datos-B4Ft_7r_.js";async function i(){await Promise.all([`700`,`500`].map(a=>document.fonts.load(`${a} 40px "JData Condensed"`)));let i=r(document.querySelector(`#esfera`)),e=()=>i({diseno:`arco`,pulso:.7,valores:a(270),huecos:n,adelanto:0,final:``,foco:null,fuerza:0});t(e),e()}export{i as esfera};
