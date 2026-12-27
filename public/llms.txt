@@ -1,0 +1,19 @@
+# JData
+
+> JData Screens and JData Race: two full-screen running data fields for the Garmin Forerunner 265S, built with Connect IQ by Jose Gracia (https://jgracia.es). The website is in Spanish; the data fields are in Spanish and English.
+
+## JData Screens (everyday runs)
+- Shows current pace, average pace, distance, time, heart rate and heart rate zone at the same time.
+- Three designs: Arco (Arc: zones on an arc), Marea (Tide: zones rise along both edges) and Calles (Lanes: one track lane per zone).
+- Four configurable slots and 13 fields: pace, average pace, distance, time, lap pace, lap distance, lap time, cadence, average heart rate, maximum heart rate, calories, total ascent and time of day. Heart rate is always visible.
+
+## JData Race (race day)
+- Adds time ahead of the goal, a gauge for it and the expected finish time.
+- The runner sets the race distance and the goal time. It compares with an even pace and does not read PacePro plans.
+
+## Common
+- Uses the runner's own running heart rate zones. Kilometres or miles, following the watch settings.
+- Not affiliated with Garmin.
+
+## Page
+- [JData](https://jdatascreens.jgracia.es/)

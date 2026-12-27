@@ -3,18 +3,42 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>JData | Pantallas de carrera para Garmin Forerunner 265S</title>
-  <meta name="description" content="Ritmo, distancia, tiempo y pulso con su zona, de un vistazo. JData Screens para entrenar y JData Race para el día de carrera, en Connect IQ Store.">
-  <link rel="canonical" href="%WEB%/">
+  <title>Pantallas de carrera para Garmin Forerunner 265S | JData</title>
+  <meta name="description" content="Campos de datos para Garmin Forerunner 265S: ritmo, distancia, tiempo y pulso con su zona, de un vistazo. Tres diseños para entrenar y uno para competir.">
+  <meta name="author" content="Jose Gracia Berenguer">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#04070d">
+  <link rel="canonical" href="%WEB%/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="%WEB%/">
+  <meta property="og:site_name" content="JData">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="JData: tu carrera, de un vistazo">
+  <meta property="og:description" content="Pantallas de carrera para Garmin Forerunner 265S. Ritmo, distancia, tiempo y pulso con su zona, todo a la vez.">
+  <meta property="og:image" content="%WEB%/fotos/compartir.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Reloj con la pantalla Arco de JData: distancia, ritmo, tiempo y pulso en zona 3">
+  <meta name="twitter:card" content="summary_large_image">
+
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script type="application/ld+json">%DATOS_ESTRUCTURADOS%</script>
   <link rel="preload" href="/fuentes/SairaExtraCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fuentes/SairaExtraCondensed-Medium.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/modelo/reloj.glb" as="fetch" crossorigin>
   <link rel="stylesheet" href="/src/estilo.css">
+  <noscript><style>.foto { display: block !important } .espera, #pausa, .huecos, .elige { display: none !important }</style></noscript>
 </head>
 <body>
   <a class="salta" href="#contenido">Saltar al contenido</a>
+  <picture class="espera" aria-hidden="true">
+    <source media="(max-aspect-ratio: 11/10)" srcset="/fotos/inicio-movil.webp">
+    <img src="/fotos/inicio.webp" alt="" fetchpriority="low" decoding="async">
+  </picture>
   <canvas id="escena" aria-hidden="true"></canvas>
   <svg id="lineas" aria-hidden="true"></svg>
 
@@ -22,25 +46,39 @@
     <a class="marca" href="#inicio" aria-label="JData, ir al inicio">
       <svg viewBox="2 2 56 56" aria-hidden="true"><use href="#logo-j"/></svg>JData
     </a>
-    <a class="ir" href="#final">Conseguir</a>
+    <div class="acciones">
+      <button type="button" id="pausa" aria-label="Parar el movimiento">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ii" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="iplay" d="M8 4.5v15l12-7.5z"/></svg>
+      </button>
+      <a class="ir" href="#final">Conseguir</a>
+    </div>
   </header>
 
-  <main id="contenido">
-    <section class="escena inicio" id="inicio" data-escena="inicio">
+  <main id="contenido" tabindex="-1">
+    <section class="escena inicio" id="inicio" aria-labelledby="t-inicio">
       <div class="fijo">
-        <h1>Tu carrera, <span class="zona">de un vistazo.</span></h1>
+        <picture class="foto">
+          <source media="(max-aspect-ratio: 11/10)" srcset="/fotos/inicio-movil.webp" width="900" height="1800">
+          <img src="/fotos/inicio.webp" width="1600" height="900" alt="Reloj de lado con la pantalla Arco encendida: 8,42 km, ritmo 4:48, medio 4:56 y pulso 124 en zona 2" loading="lazy" decoding="async">
+        </picture>
+        <h1 id="t-inicio">Tu carrera, <span class="zona">de un vistazo.</span></h1>
         <p>Pantallas de carrera para Garmin Forerunner&nbsp;265S. Tu ritmo, tu distancia, tu tiempo y tu pulso, todo a la vez.</p>
       </div>
     </section>
 
-    <section class="escena" id="arco" data-escena="arco">
+    <section class="escena" id="arco" aria-labelledby="t-arco">
       <div class="fijo">
+        <picture class="foto">
+          <source media="(max-aspect-ratio: 11/10)" srcset="/fotos/arco-movil.webp" width="900" height="1800">
+          <img src="/fotos/arco.webp" width="1600" height="900" alt="Pantalla Arco: las cinco zonas de pulso en un arco alrededor de los datos" loading="lazy" decoding="async">
+        </picture>
         <div class="titulo">
           <p class="app zona">JData Screens</p>
-          <h2>Arco</h2>
+          <h2 id="t-arco">Arco</h2>
           <p>Tus cinco zonas de pulso, en un arco sobre los datos.</p>
         </div>
-        <ul class="datos">
+        <p class="oculto">En pantalla: la distancia arriba, el ritmo actual en grande en el centro, el ritmo medio y el tiempo debajo, y el pulso al pie. El arco se llena con tu pulso y una etiqueta marca la zona.</p>
+        <ul class="datos" aria-label="Datos de esta pantalla">
           <li data-parte="pequeno" data-x="117" data-y="72" data-lado="-1" data-alto="330">Distancia</li>
           <li data-parte="grande" data-x="76" data-y="150" data-lado="-1" data-alto="500">Ritmo actual</li>
           <li data-parte="izquierda" data-x="62" data-y="238" data-lado="-1" data-alto="710">Ritmo medio</li>
@@ -50,14 +88,19 @@
       </div>
     </section>
 
-    <section class="escena" id="carrera" data-escena="carrera">
+    <section class="escena" id="carrera" aria-labelledby="t-carrera">
       <div class="fijo">
+        <picture class="foto">
+          <source media="(max-aspect-ratio: 11/10)" srcset="/fotos/carrera-movil.webp" width="900" height="1800">
+          <img src="/fotos/carrera.webp" width="1600" height="900" alt="Pantalla de JData Race: adelanto de 24 segundos y tiempo final previsto de 1:29:19" loading="lazy" decoding="async">
+        </picture>
         <div class="titulo">
           <p class="app zona">JData Race</p>
-          <h2>Día de carrera</h2>
+          <h2 id="t-carrera">Día de carrera</h2>
           <p>Pon la distancia y tu tiempo objetivo. Verás si vas por delante y en cuánto acabarás.</p>
         </div>
-        <ul class="datos">
+        <p class="oculto">En pantalla: el adelanto o el retraso sobre tu meta en minutos y segundos, un indicador curvo que se mueve con él y el tiempo final previsto, además de ritmo, ritmo medio, distancia, tiempo, pulso y zona.</p>
+        <ul class="datos" aria-label="Datos de esta pantalla">
           <li data-parte="adelanto" data-x="117" data-y="314" data-lado="-1" data-alto="740">Adelanto sobre tu meta</li>
           <li data-parte="indicador" data-x="240" data-y="347" data-lado="1" data-alto="890">Indicador de meta</li>
           <li data-parte="final" data-x="301" data-y="264" data-lado="1" data-alto="690">Tiempo final previsto</li>
@@ -65,14 +108,19 @@
       </div>
     </section>
 
-    <section class="escena" id="marea" data-escena="marea">
+    <section class="escena" id="marea" aria-labelledby="t-marea">
       <div class="fijo">
+        <picture class="foto">
+          <source media="(max-aspect-ratio: 11/10)" srcset="/fotos/marea-movil.webp" width="900" height="1800">
+          <img src="/fotos/marea.webp" width="1600" height="900" alt="Pantalla Marea: las zonas de pulso suben por los dos bordes de la esfera" loading="lazy" decoding="async">
+        </picture>
         <div class="titulo">
           <p class="app zona">JData Screens</p>
-          <h2>Marea</h2>
+          <h2 id="t-marea">Marea</h2>
           <p>Las zonas suben a la vez por los dos bordes.</p>
         </div>
-        <ul class="datos">
+        <p class="oculto">En pantalla: el pulso arriba, el ritmo actual en grande en el centro, el ritmo medio y el tiempo debajo, y la distancia al pie.</p>
+        <ul class="datos" aria-label="Datos de esta pantalla">
           <li data-parte="pulso" data-x="118" data-y="70" data-lado="-1" data-alto="330">Pulso</li>
           <li data-parte="zona" data-zona data-lado="1" data-alto="330">Zona</li>
           <li data-parte="grande" data-x="72" data-y="146" data-lado="-1" data-alto="500">Ritmo actual</li>
@@ -83,14 +131,19 @@
       </div>
     </section>
 
-    <section class="escena" id="calles" data-escena="calles">
+    <section class="escena" id="calles" aria-labelledby="t-calles">
       <div class="fijo">
+        <picture class="foto">
+          <source media="(max-aspect-ratio: 11/10)" srcset="/fotos/calles-movil.webp" width="900" height="1800">
+          <img src="/fotos/calles.webp" width="1600" height="900" alt="Pantalla Calles: una calle por zona a la izquierda y los datos a la derecha" loading="lazy" decoding="async">
+        </picture>
         <div class="titulo">
           <p class="app zona">JData Screens</p>
-          <h2>Calles</h2>
+          <h2 id="t-calles">Calles</h2>
           <p>Cada zona es una calle de la pista.</p>
         </div>
-        <ul class="datos">
+        <p class="oculto">En pantalla: cinco calles curvas a la izquierda, una por zona, y a la derecha el pulso, el ritmo actual en grande, el ritmo medio, el tiempo y la distancia.</p>
+        <ul class="datos" aria-label="Datos de esta pantalla">
           <li data-parte="pulso" data-x="285" data-y="62" data-lado="1" data-alto="230">Pulso</li>
           <li data-parte="zona" data-zona data-lado="-1" data-alto="430">Zona</li>
           <li data-parte="grande" data-x="347" data-y="140" data-lado="1" data-alto="400">Ritmo actual</li>
@@ -101,9 +154,9 @@
       </div>
     </section>
 
-    <section class="escena lateral" id="datos" data-escena="datos">
+    <section class="escena lateral" id="datos" aria-labelledby="t-datos">
       <div class="fijo">
-        <h2>13 datos. <span class="zona">Tú eliges.</span></h2>
+        <h2 id="t-datos">13 datos. <span class="zona">Tú eliges.</span></h2>
         <p>Cuatro huecos para lo que quieras ver. El pulso no se mueve de su sitio.</p>
         <fieldset class="huecos">
           <legend>Hueco</legend>
@@ -127,13 +180,19 @@
           <button type="button" data-dato="desnivel">Desnivel subido</button>
           <button type="button" data-dato="hora">Hora</button>
         </div>
+        <p id="aviso" class="oculto" role="status"></p>
+        <canvas id="esfera" class="esfera" width="1024" height="1024" role="img" aria-label="Pantalla Arco con los datos elegidos"></canvas>
       </div>
     </section>
 
     <!-- video -->
 
-    <section class="escena lateral final" id="final" data-escena="final">
+    <section class="escena lateral final" id="final" aria-labelledby="t-final">
       <div class="fijo">
+        <picture class="foto">
+          <source media="(max-aspect-ratio: 11/10)" srcset="/fotos/final-movil.webp" width="900" height="1800">
+          <img src="/fotos/final.webp" width="1600" height="900" alt="Dorso del reloj con el logo de JData y la dirección jdatascreens.jgracia.es grabados" loading="lazy" decoding="async">
+        </picture>
         <svg class="logo" viewBox="2 2 56 56" role="img" aria-label="Logo de JData">
           <g id="logo-j" fill="none" stroke-width="6.2">
             <path pathLength="1" stroke="#ffb020" d="M50.9 4V32.5A20.9 20.9 0 0 1 9.1 32.5"/>
@@ -141,16 +200,52 @@
             <path pathLength="1" stroke="#fff" d="M35.3 4V32.5A5.3 5.3 0 0 1 24.7 32.5"/>
           </g>
         </svg>
-        <h2>Ya disponible en Connect&nbsp;IQ&nbsp;Store</h2>
+        <h2 id="t-final">Ya disponible en Connect&nbsp;IQ&nbsp;Store</h2>
         <div class="apps">
           <div><p>Para entrenar, con tres diseños.</p><!-- tienda:screens --></div>
           <div><p>Para el día de carrera, con tu meta.</p><!-- tienda:race --></div>
         </div>
-        <p class="pie">Usa tus propias zonas de pulso, en kilómetros o millas, en español e inglés.
-          Hecho por <a href="https://jgracia.es">Jose Gracia</a>, sin relación con Garmin.</p>
+      </div>
+    </section>
+
+    <section class="preguntas" id="preguntas" aria-labelledby="t-preguntas">
+      <h2 id="t-preguntas">Antes de salir a correr</h2>
+      <div class="respuestas">
+        <div>
+          <h3>¿En qué relojes funciona?</h3>
+          <p>En el Garmin Forerunner&nbsp;265S. Las pantallas están dibujadas a la medida de su esfera.</p>
+        </div>
+        <div>
+          <h3>¿JData Screens o JData Race?</h3>
+          <p>JData Screens es para entrenar: tres diseños y cuatro huecos con los datos que elijas. JData Race es para competir: añade el adelanto sobre tu meta y el tiempo final previsto.</p>
+        </div>
+        <div>
+          <h3>¿Cómo la pongo en el reloj?</h3>
+          <p>Son campos de datos de Connect&nbsp;IQ. Instala el que quieras y añádelo en las pantallas de datos de Correr, con el diseño de un solo campo.</p>
+        </div>
+        <div>
+          <h3>¿Dónde cambio el diseño y los datos?</h3>
+          <p>En el reloj, en los ajustes de Connect&nbsp;IQ del campo, desde el menú de la actividad. También en el móvil, en la app Garmin Connect.</p>
+        </div>
+        <div>
+          <h3>¿Qué zonas de pulso usa?</h3>
+          <p>Las tuyas: las zonas de carrera que ya tienes en el reloj.</p>
+        </div>
+        <div>
+          <h3>¿Cómo calcula JData Race el adelanto?</h3>
+          <p>Te compara con un ritmo constante hacia tu objetivo. No lee los planes de PacePro, porque Garmin no los comparte con las apps.</p>
+        </div>
+        <div>
+          <h3>¿Kilómetros o millas?</h3>
+          <p>Lo que tengas puesto en el reloj. Los textos salen en español o en inglés.</p>
+        </div>
       </div>
     </section>
   </main>
+  <footer class="pie">
+    <p>Hecho por <a href="https://jgracia.es" rel="author">Jose Gracia</a>. Proyecto independiente, sin relación con Garmin.</p>
+    <p>Letra Saira Extra Condensed, con <a href="/fuentes/OFL.txt">licencia OFL</a>.</p>
+  </footer>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

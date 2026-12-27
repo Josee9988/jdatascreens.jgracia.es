@@ -3,6 +3,25 @@ import {web} from './web.config.ts';
 
 const TIENDA = 'Connect IQ Store';
 
+/** Datos estructurados: la web, su autor y las dos apps. Sin precio ni valoraciones hasta que existan. */
+function datosEstructurados() {
+  const autor = {'@id': 'https://jgracia.es/#person'};
+  const app = (id: string, name: string, description: string, url: string | null) => ({
+    '@type': 'SoftwareApplication', '@id': `${web.url}/#${id}`, name, description, url: `${web.url}/`, inLanguage: ['es', 'en'],
+    applicationCategory: 'SportsApplication', operatingSystem: 'Connect IQ', availableOnDevice: 'Garmin Forerunner 265S',
+    image: `${web.url}/fotos/compartir.jpg`, author: autor, ...(url && {installUrl: url}),
+  });
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@graph': [
+      {'@type': 'Person', ...autor, name: 'Jose Gracia Berenguer', url: 'https://jgracia.es/'},
+      {'@type': 'WebSite', '@id': `${web.url}/#web`, url: `${web.url}/`, name: 'JData', inLanguage: 'es-ES', publisher: autor},
+      app('screens', 'JData Screens', 'Campo de datos para entrenar con ritmo, distancia, tiempo y pulso con su zona. Tres diseños y cuatro huecos configurables.', web.tienda.screens),
+      app('race', 'JData Race', 'Campo de datos para el día de carrera: adelanto sobre la meta, indicador y tiempo final previsto.', web.tienda.race),
+    ],
+  });
+}
+
 /** Rellena index.html con web.config.ts: enlaces de la tienda y sección del vídeo. */
 function configuracion(): Plugin {
   const enlace = (nombre: string, url: string | null) => url
@@ -26,11 +45,23 @@ function configuracion(): Plugin {
       .replace('<!-- tienda:screens -->', () => enlace('JData Screens', web.tienda.screens))
       .replace('<!-- tienda:race -->', () => enlace('JData Race', web.tienda.race))
       .replace('<!-- video -->', () => video || '')
+      .replace('%DATOS_ESTRUCTURADOS%', () => datosEstructurados())
       .replaceAll('%WEB%', web.url),
+    generateBundle() {
+      const hoy = new Date().toISOString().slice(0, 10);
+      this.emitFile({type: 'asset', fileName: 'sitemap.xml', source: `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>${web.url}/</loc><lastmod>${hoy}</lastmod></url>
+</urlset>
+`});
+      this.emitFile({type: 'asset', fileName: 'robots.txt', source: `User-agent: *\nAllow: /\n\nSitemap: ${web.url}/sitemap.xml\n`});
+      this.emitFile({type: 'asset', fileName: 'CNAME', source: `${new URL(web.url).hostname}\n`});
+      this.emitFile({type: 'asset', fileName: '.nojekyll', source: ''});
+    },
   };
 }
 
 export default defineConfig({
   plugins: [configuracion()],
-  build: {outDir: 'docs', emptyOutDir: true, target: 'es2022'},
+  build: {outDir: 'docs', emptyOutDir: true, target: 'es2022', chunkSizeWarningLimit: 700},
 });
