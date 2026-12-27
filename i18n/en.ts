@@ -172,5 +172,5 @@ export const ARCHIVOS: Record<string, string> = {
   '/ajustes/screens-diseno.webp': '/ajustes/en-screens-design.webp',
   '/ajustes/race-ajustes.webp': '/ajustes/en-race-settings.webp',
   '/ajustes/race-distancia.webp': '/ajustes/en-race-distance.webp',
-  '/fotos/compartir.jpg': '/fotos/compartir-en.jpg',
+  '/fotos/': '/fotos/en/',
 };

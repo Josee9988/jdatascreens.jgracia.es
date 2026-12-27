@@ -1,13 +1,12 @@
-"""Pasa las fotos a WebP y crea la imagen para compartir y los iconos. Uso: python3 modelo/imagenes.py <fotos> <public> <carpeta de los .ttf>"""
+"""Pasa las fotos a WebP y crea la imagen para compartir y los iconos. Uso: python3 modelo/imagenes.py <fotos> <fotos en inglés> <public> <carpeta de los .ttf>"""
 import pathlib, sys
 from PIL import Image, ImageDraw, ImageFont
 
-fotos, publica = map(pathlib.Path, sys.argv[1:3])
-(publica / "fotos").mkdir(exist_ok=True)
+fotos, fotos_en, publica = map(pathlib.Path, sys.argv[1:4])
 
 def letra(px, peso):
-    """Pillow no lee woff2: usa los .ttf originales, en la carpeta del tercer argumento."""
-    return ImageFont.truetype(f"{sys.argv[3]}/SairaExtraCondensed-{peso}.ttf", px)
+    """Pillow no lee woff2: usa los .ttf originales, en la carpeta del último argumento."""
+    return ImageFont.truetype(f"{sys.argv[4]}/SairaExtraCondensed-{peso}.ttf", px)
 
 def logo(d, x, y, k):
     for i, r in enumerate((24, 16.2, 8.4)):
@@ -15,31 +14,39 @@ def logo(d, x, y, k):
         d.rectangle([x + (30 + r - w) * k, y + 4 * k, x + (30 + r) * k, y + 32.6 * k], fill=c)
         d.arc([x + (30 - r) * k, y + (32.5 - r) * k, x + (30 + r) * k, y + (32.5 + r) * k], 0, 180, fill=c, width=round(w * k))
 
-for f in sorted(fotos.glob("*.png")):
-    if f.stem not in ("compartir", "final", "final-movil"):
-        Image.open(f).convert("RGB").save(publica / "fotos" / f"{f.stem}.webp", quality=80, method=6)
+def convierte(fotos, destino, lineas):
+    destino.mkdir(exist_ok=True)
+    for f in sorted(fotos.glob("*.png")):
+        if f.stem not in ("compartir", "final", "final-movil", "fila"):
+            Image.open(f).convert("RGB").save(destino / f"{f.stem}.webp", quality=80, method=6)
 
-# Escena final: la foto de Race con el reloj a la derecha. El fondo de la izquierda se estira para hacer sitio al texto.
-f = Image.open(fotos / "carrera.png").convert("RGB")
-corte, hueco, k = 400, 640, 1.12
-g = f.resize((round(1600 * k), round(900 * k)), Image.LANCZOS).crop((0, 54, round(1600 * k), 954))
-c = round(corte * k)
-final = Image.new("RGB", (1600, 900))
-final.paste(g.crop((0, 0, c, 900)).resize((hueco, 900), Image.BICUBIC), (0, 0))
-final.paste(g.crop((c, 0, c + 1600 - hueco, 900)), (hueco, 0))
-final.save(publica / "fotos" / "final.webp", quality=80, method=6)
+    # Escena final: la foto de Race con el reloj a la derecha. El fondo de la izquierda se estira para hacer sitio al texto.
+    f = Image.open(fotos / "carrera.png").convert("RGB")
+    corte, hueco, k = 400, 640, 1.12
+    g = f.resize((round(1600 * k), round(900 * k)), Image.LANCZOS).crop((0, 54, round(1600 * k), 954))
+    c = round(corte * k)
+    final = Image.new("RGB", (1600, 900))
+    final.paste(g.crop((0, 0, c, 900)).resize((hueco, 900), Image.BICUBIC), (0, 0))
+    final.paste(g.crop((c, 0, c + 1600 - hueco, 900)), (hueco, 0))
+    final.save(destino / "final.webp", quality=80, method=6)
 
-for sufijo, lineas in (("", ("Tu carrera,", "de un vistazo.", "Pantallas de carrera para", "relojes Garmin")),
-                       ("-en", ("Your run,", "at a glance.", "Running data screens", "for Garmin watches"))):
+    # Los cuatro relojes en fila, sin textos: los pone la página
+    if (fotos / "fila.png").exists():
+        im = Image.open(fotos / "fila.png").convert("RGB").crop((0, 190, 1920, 910))
+        im.save(destino / "fila.webp", quality=82, method=6)
+        im.resize((960, 360), Image.LANCZOS).save(destino / "fila-960.webp", quality=82, method=6)
+
     im = Image.open(fotos / "compartir.png").convert("RGB").resize((2400, 1260), Image.LANCZOS)
     d = ImageDraw.Draw(im)
     logo(d, 112, 150, 2.6)
     d.text((290, 262), "JData", font=letra(120, "Bold"), fill="#fff", anchor="ls")
-    d.text((126, 640), lineas[0], font=letra(250, "Bold"), fill="#fff", anchor="ls")
-    d.text((126, 868), lineas[1], font=letra(250, "Bold"), fill="#3ddc84", anchor="ls")
-    d.text((132, 1010), lineas[2], font=letra(84, "Medium"), fill="#cfd4da", anchor="ls")
-    d.text((132, 1108), lineas[3], font=letra(84, "Medium"), fill="#cfd4da", anchor="ls")
-    im.resize((1200, 630), Image.LANCZOS).save(publica / "fotos" / f"compartir{sufijo}.jpg", quality=88, optimize=True)
+    for x, y, px, peso, color, s in ((126, 640, 250, "Bold", "#fff", lineas[0]), (126, 868, 250, "Bold", "#3ddc84", lineas[1]),
+                                     (132, 1010, 84, "Medium", "#cfd4da", lineas[2]), (132, 1108, 84, "Medium", "#cfd4da", lineas[3])):
+        d.text((x, y), s, font=letra(px, peso), fill=color, anchor="ls")
+    im.resize((1200, 630), Image.LANCZOS).save(destino / "compartir.jpg", quality=88, optimize=True)
+
+convierte(fotos, publica / "fotos", ("Tu carrera,", "de un vistazo.", "Pantallas de carrera para", "relojes Garmin"))
+convierte(fotos_en, publica / "fotos/en", ("Your run,", "at a glance.", "Running data screens", "for Garmin watches"))
 
 for nombre, n in (("apple-touch-icon", 180), ("favicon-96", 96)):
     g = Image.new("RGB", (960, 960), "#000")

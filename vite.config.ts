@@ -12,7 +12,7 @@ function datosEstructurados(ingles = false) {
   const app = (id: string, name: string, description: string, url: string | null) => ({
     '@type': 'SoftwareApplication', '@id': `${web.url}/#${id}`, name, description: t(description), url: pagina, inLanguage: ['es', 'en'],
     applicationCategory: 'SportsApplication', operatingSystem: 'Connect IQ', availableOnDevice: t('Relojes Garmin compatibles con las apps'),
-    image: `${web.url}/fotos/compartir${ingles ? '-en' : ''}.jpg`, author: autor, ...(url && {installUrl: url}),
+    image: `${web.url}/fotos/compartir.jpg`, author: autor, ...(url && {installUrl: url}),
   });
   return JSON.stringify({
     '@context': 'https://schema.org',
