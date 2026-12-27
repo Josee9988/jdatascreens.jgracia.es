@@ -21,5 +21,18 @@
   <h1>Te has salido del recorrido.</h1>
   <p>Esta página no existe.</p>
   <a href="/">Volver al inicio</a>
+  <script>
+    let en = location.pathname.startsWith('/en');
+    try { en ||= localStorage.getItem('idioma') === 'en'; } catch {}
+    if (en) {
+      document.documentElement.lang = 'en';
+      document.title = 'Page not found | JData';
+      document.querySelector('h1').textContent = 'You’ve gone off course.';
+      document.querySelector('p').textContent = 'This page doesn’t exist.';
+      const a = document.querySelector('a');
+      a.textContent = 'Back to the start';
+      a.href = '/en/';
+    }
+  </script>
 </body>
 </html>

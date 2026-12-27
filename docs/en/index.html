@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Running data screens for Garmin watches | JData</title>
+  <meta name="description" content="Data fields for Garmin watches: pace, distance, time and heart rate with its zone, at a glance. Three designs for training and one for race day.">
+  <meta name="author" content="Jose Gracia Berenguer">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#04070d">
+  <link rel="canonical" href="https://jdatascreens.jgracia.es/en/">
+  <link rel="alternate" hreflang="es" href="https://jdatascreens.jgracia.es/">
+  <link rel="alternate" hreflang="en" href="https://jdatascreens.jgracia.es/en/">
+  <link rel="alternate" hreflang="x-default" href="https://jdatascreens.jgracia.es/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jdatascreens.jgracia.es/en/">
+  <meta property="og:site_name" content="JData">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:title" content="JData: your run, at a glance">
+  <meta property="og:description" content="Running data screens for Garmin watches. Pace, distance, time and heart rate with its zone, all at once.">
+  <meta property="og:image" content="https://jdatascreens.jgracia.es/fotos/compartir-en.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Watch showing JData’s Arc screen: distance, pace, time and heart rate in zone 3">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://jgracia.es/#person","name":"Jose Gracia Berenguer","url":"https://jgracia.es/"},{"@type":"WebSite","@id":"https://jdatascreens.jgracia.es/#web","url":"https://jdatascreens.jgracia.es/","name":"JData","inLanguage":["es","en"],"publisher":{"@id":"https://jgracia.es/#person"}},{"@type":"SoftwareApplication","@id":"https://jdatascreens.jgracia.es/#screens","name":"JData Screens","description":"Data field for training with pace, distance, time and heart rate with its zone. Three designs and four configurable slots.","url":"https://jdatascreens.jgracia.es/en/","inLanguage":["es","en"],"applicationCategory":"SportsApplication","operatingSystem":"Connect IQ","availableOnDevice":"Garmin watches supported by the apps","image":"https://jdatascreens.jgracia.es/fotos/compartir-en.jpg","author":{"@id":"https://jgracia.es/#person"}},{"@type":"SoftwareApplication","@id":"https://jdatascreens.jgracia.es/#race","name":"JData Race","description":"Data field for race day: time ahead of goal, a gauge and expected finish time.","url":"https://jdatascreens.jgracia.es/en/","inLanguage":["es","en"],"applicationCategory":"SportsApplication","operatingSystem":"Connect IQ","availableOnDevice":"Garmin watches supported by the apps","image":"https://jdatascreens.jgracia.es/fotos/compartir-en.jpg","author":{"@id":"https://jgracia.es/#person"}}]}</script>
+  <link rel="preload" href="/fuentes/SairaExtraCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fuentes/SairaExtraCondensed-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/modelo/reloj.glb" as="fetch" crossorigin>
+  <noscript><style>.foto{display:block!important}.espera,#pausa,.huecos,.elige{display:none!important}</style></noscript>
+  <script type="module" crossorigin src="/assets/index-XWr3DpCJ.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BpRz2GfC.css">
+</head>
+<body>
+  <a class="salta" href="#contenido">Skip to content</a>
+  <picture class="espera" aria-hidden="true">
+    <source media="(max-aspect-ratio: 11/10)" srcset="/fotos/inicio-movil.webp">
+    <img src="/fotos/inicio.webp" alt="" fetchpriority="low" decoding="async">
+  </picture>
+  <canvas id="escena" aria-hidden="true"></canvas>
+  <svg id="lineas" aria-hidden="true"></svg>
+
+  <header class="barra">
+    <a class="marca" href="#inicio" aria-label="JData, back to the top">
+      <svg viewBox="2 2 56 56" aria-hidden="true"><use href="#logo-j"/></svg>JData
+    </a>
+    <div class="acciones">
+      <nav class="idiomas" aria-label="Language">
+        <a href="/" lang="es" hreflang="es" aria-label="ES, español">ES</a>
+        <a href="/en/" lang="en" aria-current="true" hreflang="en" aria-label="EN, English">EN</a>
+      </nav>
+      <button type="button" id="pausa" aria-label="Pause motion">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ii" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="iplay" d="M8 4.5v15l12-7.5z"/></svg>
+      </button>
+      <a class="ir" href="#final">Get it</a>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <section class="escena inicio" id="inicio" aria-labelledby="t-inicio">
+      <div class="fijo">
+        <picture class="foto">
+          <source media="(max-aspect-ratio: 11/10)" srcset="/fotos/inicio-movil.webp" width="900" height="1800">
+          <img src="/fotos/inicio.webp" width="1600" height="900" alt="Watch at an angle showing the Arc screen: 8.42 km, pace 4:48, average 4:56 and heart rate 124 in zone 2" loading="lazy" decoding="async">
+        </picture>
+        <h1 id="t-inicio">Your run, <span class="zona">at a glance.</span></h1>
+        <p>Running data screens for Garmin watches. Your pace, distance, time and heart rate, all at once.</p>
+      </div>
+    </section>
+
+    <section class="escena" id="arco" aria-labelledby="t-arco">
+      <div class="fijo">
+        <picture class="foto">
+          <source media="(max-aspect-ratio: 11/10)" srcset="/fotos/arco-movil.webp" width="900" height="1800">
+          <img src="/fotos/arco.webp" width="1600" height="900" alt="Arc screen: the five heart rate zones in an arc around the data" loading="lazy" decoding="async">
+        </picture>
+        <div class="titulo">
+          <p class="app zona">JData Screens</p>
+          <h2 id="t-arco">Arc</h2>
+          <p>Your five heart rate zones, in an arc above the data.</p>
+        </div>
+        <p class="oculto">On screen: distance at the top, current pace large in the centre, average pace and time below it, and heart rate at the bottom. The arc fills with your heart rate and a badge marks the zone.</p>
+        <ul class="datos" aria-label="Data on this screen">
+          <li data-parte="pequeno" data-x="117" data-y="72" data-lado="-1" data-alto="330">Distance</li>
+          <li data-parte="grande" data-x="76" data-y="150" data-lado="-1" data-alto="500">Current pace</li>
+          <li data-parte="izquierda" data-x="62" data-y="238" data-lado="-1" data-alto="710">Average pace</li>
+          <li data-parte="derecha" data-x="300" data-y="238" data-lado="1" data-alto="710">Time</li>
+          <li data-parte="pulso" data-zona data-lado="1" data-alto="270">Heart rate and zone</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="escena" id="carrera" aria-labelledby="t-carrera">
+      <div class="fijo">
+        <picture class="foto">
+          <source media="(max-aspect-ratio: 11/10)" srcset="/fotos/carrera-movil.webp" width="900" height="1800">
+          <img src="/fotos/carrera.webp" width="1600" height="900" alt="JData Race screen: 24 seconds ahead and an expected finish time of 1:29:19" loading="lazy" decoding="async">
+        </picture>
+        <div class="titulo">
+          <p class="app zona">JData Race</p>
+          <h2 id="t-carrera">Race day</h2>
+          <p>Set the distance and your goal time. See if you’re ahead, and when you’ll finish.</p>
+        </div>
+        <p class="oculto">On screen: how far ahead of or behind your goal you are, in minutes and seconds, a curved gauge that moves with it and your expected finish time, plus pace, average pace, distance, time, heart rate and zone.</p>
+        <ul class="datos" aria-label="Data on this screen">
+          <li data-parte="adelanto" data-x="117" data-y="314" data-lado="-1" data-alto="740">Time ahead of goal</li>
+          <li data-parte="indicador" data-x="240" data-y="347" data-lado="1" data-alto="890">Goal gauge</li>
+          <li data-parte="final" data-x="301" data-y="264" data-lado="1" data-alto="690">Expected finish time</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="escena" id="marea" aria-labelledby="t-marea">
+      <div class="fijo">
+        <picture class="foto">
+          <source media="(max-aspect-ratio: 11/10)" srcset="/fotos/marea-movil.webp" width="900" height="1800">
+          <img src="/fotos/marea.webp" width="1600" height="900" alt="Tide screen: the heart rate zones rise along both edges of the display" loading="lazy" decoding="async">
+        </picture>
+        <div class="titulo">
+          <p class="app zona">JData Screens</p>
+          <h2 id="t-marea">Tide</h2>
+          <p>Your zones rise along both edges at once.</p>
+        </div>
+        <p class="oculto">On screen: heart rate at the top, current pace large in the centre, average pace and time below it, and distance at the bottom.</p>
+        <ul class="datos" aria-label="Data on this screen">
+          <li data-parte="pulso" data-x="118" data-y="70" data-lado="-1" data-alto="330">Heart rate</li>
+          <li data-parte="zona" data-zona data-lado="1" data-alto="330">Zone</li>
+          <li data-parte="grande" data-x="72" data-y="146" data-lado="-1" data-alto="500">Current pace</li>
+          <li data-parte="izquierda" data-x="64" data-y="226" data-lado="-1" data-alto="690">Average pace</li>
+          <li data-parte="derecha" data-x="296" data-y="226" data-lado="1" data-alto="560">Time</li>
+          <li data-parte="pequeno" data-x="238" data-y="294" data-lado="1" data-alto="780">Distance</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="escena" id="calles" aria-labelledby="t-calles">
+      <div class="fijo">
+        <picture class="foto">
+          <source media="(max-aspect-ratio: 11/10)" srcset="/fotos/calles-movil.webp" width="900" height="1800">
+          <img src="/fotos/calles.webp" width="1600" height="900" alt="Lanes screen: one lane per zone on the left and the data on the right" loading="lazy" decoding="async">
+        </picture>
+        <div class="titulo">
+          <p class="app zona">JData Screens</p>
+          <h2 id="t-calles">Lanes</h2>
+          <p>Each zone is a lane on the track.</p>
+        </div>
+        <p class="oculto">On screen: five curved lanes on the left, one per zone, and on the right heart rate, a large current pace, average pace, time and distance.</p>
+        <ul class="datos" aria-label="Data on this screen">
+          <li data-parte="pulso" data-x="285" data-y="62" data-lado="1" data-alto="230">Heart rate</li>
+          <li data-parte="zona" data-zona data-lado="-1" data-alto="430">Zone</li>
+          <li data-parte="grande" data-x="347" data-y="140" data-lado="1" data-alto="400">Current pace</li>
+          <li data-parte="izquierda" data-x="341" data-y="218" data-lado="1" data-alto="560">Average pace</li>
+          <li data-parte="derecha" data-x="325" data-y="266" data-lado="1" data-alto="700">Time</li>
+          <li data-parte="pequeno" data-x="293" data-y="312" data-lado="1" data-alto="840">Distance</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="escena lateral" id="datos" aria-labelledby="t-datos">
+      <div class="fijo">
+        <h2 id="t-datos">13 metrics. <span class="zona">You choose.</span></h2>
+        <p>Four slots for whatever you want to see. Heart rate always stays put.</p>
+        <fieldset class="huecos">
+          <legend>Slot</legend>
+          <label><input type="radio" name="hueco" value="grande" checked>Big</label>
+          <label><input type="radio" name="hueco" value="izquierda">Left</label>
+          <label><input type="radio" name="hueco" value="derecha">Right</label>
+          <label><input type="radio" name="hueco" value="pequeno">Small</label>
+        </fieldset>
+        <div class="elige" role="group" aria-label="Data for the selected slot">
+          <button type="button" data-dato="ritmo">Current pace</button>
+          <button type="button" data-dato="medio">Average pace</button>
+          <button type="button" data-dato="distancia">Distance</button>
+          <button type="button" data-dato="tiempo">Time</button>
+          <button type="button" data-dato="ritmoVuelta">Lap pace</button>
+          <button type="button" data-dato="distanciaVuelta">Lap distance</button>
+          <button type="button" data-dato="tiempoVuelta">Lap time</button>
+          <button type="button" data-dato="cadencia">Cadence</button>
+          <button type="button" data-dato="pulsoMedio">Average HR</button>
+          <button type="button" data-dato="pulsoMaximo">Maximum HR</button>
+          <button type="button" data-dato="calorias">Calories</button>
+          <button type="button" data-dato="desnivel">Total ascent</button>
+          <button type="button" data-dato="hora">Time of day</button>
+        </div>
+        <p id="aviso" class="oculto" role="status"></p>
+        <canvas id="esfera" class="esfera" width="1024" height="1024" role="img" aria-label="Arc screen with the selected data"></canvas>
+      </div>
+    </section>
+
+    
+
+    <section class="escena lateral final" id="final" aria-labelledby="t-final">
+      <div class="fijo">
+        <picture class="foto">
+          <source media="(max-aspect-ratio: 11/10)" srcset="/fotos/carrera-movil.webp" width="900" height="1800">
+          <img src="/fotos/final.webp" width="1600" height="900" alt="Watch facing forward with the JData Race screen: pace 4:12, 24 seconds ahead and an expected finish time of 1:29:19" loading="lazy" decoding="async">
+        </picture>
+        <svg class="logo" viewBox="2 2 56 56" role="img" aria-label="JData logo">
+          <g id="logo-j" fill="none" stroke-width="6.2">
+            <path pathLength="1" stroke="#ffb020" d="M50.9 4V32.5A20.9 20.9 0 0 1 9.1 32.5"/>
+            <path pathLength="1" stroke="#fff" d="M43.1 4V32.5A13.1 13.1 0 0 1 16.9 32.5"/>
+            <path pathLength="1" stroke="#fff" d="M35.3 4V32.5A5.3 5.3 0 0 1 24.7 32.5"/>
+          </g>
+        </svg>
+        <h2 id="t-final">Now available on Connect&nbsp;IQ&nbsp;Store</h2>
+        <div class="apps">
+          <div><p>For training, with three designs.</p><a class="boton pendiente" role="link" aria-disabled="true" title="Link coming soon">JData Screens on Connect IQ Store</a></div>
+          <div><p>For race day, with your goal.</p><a class="boton pendiente" role="link" aria-disabled="true" title="Link coming soon">JData Race on Connect IQ Store</a></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="lectura">
+    <section class="guia" id="guia" aria-labelledby="t-guia">
+      <h2 id="t-guia">Set it up before you press START</h2>
+      <div class="pasos">
+        <svg class="botones" viewBox="0 0 320 240" role="img" aria-label="Diagram of the watch: UP is the middle button on the left and START is the top button on the right">
+          <circle cx="160" cy="120" r="84"/>
+          <path d="M94 56 84 66M94 184l-10-10M226 184l10-10"/>
+          <path class="up" d="M70 106v28"/>
+          <path class="start" d="m226 56 10 10"/>
+          <text class="up" x="54" y="118" text-anchor="end">UP</text>
+          <text x="54" y="140" text-anchor="end">hold</text>
+          <text class="start" x="248" y="52">START</text>
+          <text x="248" y="74">not yet</text>
+        </svg>
+        <ol>
+          <li>Open Run and <strong>don’t press START</strong>.</li>
+          <li>Hold UP and open the activity’s settings.</li>
+          <li>Open <span lang="en">Connect&nbsp;IQ Fields</span>.</li>
+          <li>Choose JData Screens or JData Race.</li>
+        </ol>
+      </div>
+      <div class="ajustes">
+        <div class="de-screens">
+          <h3>JData Screens</h3>
+          <p>Choose the design and what goes in each of the four slots. Heart rate is always there.</p>
+          <div class="capturas">
+            <figure>
+              <img src="/ajustes/en-screens-settings.webp" width="360" height="360" alt="JData Screens settings on the watch: Design, Arc; Big, Current pace; and the other slots below" loading="lazy" decoding="async">
+              <figcaption>Design and slots</figcaption>
+            </figure>
+            <figure>
+              <img src="/ajustes/en-screens-design.webp" width="360" height="360" alt="List of designs on the watch, with Arc selected and Tide below it" loading="lazy" decoding="async">
+              <figcaption>Arc, Tide or Lanes</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="de-race">
+          <h3>JData Race</h3>
+          <p>Set the distance and goal time. They stay saved until you change them.</p>
+          <div class="capturas">
+            <figure>
+              <img src="/ajustes/en-race-settings.webp" width="360" height="360" alt="JData Race settings on the watch: Distance and Goal time, both not set" loading="lazy" decoding="async">
+              <figcaption>Distance and time</figcaption>
+            </figure>
+            <figure>
+              <img src="/ajustes/en-race-distance.webp" width="360" height="360" alt="List of distances on the watch, with Not set selected and 5K below it" loading="lazy" decoding="async">
+              <figcaption>5K to marathon, or custom</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+      <div class="notas">
+        <p><strong>On your phone, too.</strong> If you install it from the store, you can set it up in Garmin Connect. On some older watches, such as the Forerunner&nbsp;645&nbsp;Music, that’s the only way.</p>
+        <p><strong>Looks different?</strong> The buttons and the name <span lang="en">Connect&nbsp;IQ Fields</span> may vary by model.</p>
+      </div>
+    </section>
+
+    <section class="preguntas" id="preguntas" aria-labelledby="t-preguntas">
+      <h2 id="t-preguntas">Questions</h2>
+      <div class="respuestas">
+        <div>
+          <h3>Which watches does it work on?</h3>
+          <p>Forerunner&nbsp;165, 255, 265, 570, 955, 965 and 970, fēnix&nbsp;7, 8 and 9, Venu&nbsp;2, 3 and 4, vívoactive&nbsp;5 and 6, and other Garmin watches. Not all of them: the store page tells you if yours is compatible.</p>
+        </div>
+        <div>
+          <h3>JData Screens or JData Race?</h3>
+          <p>JData Screens is for training: three designs and four slots with the data you choose. JData Race is for racing: it adds how far ahead of your goal you are and your expected finish time.</p>
+        </div>
+        <div>
+          <h3>How do I add it to my watch?</h3>
+          <p>They’re Connect&nbsp;IQ data fields. Install the one you want and add it to the data screens of your Run activity, using the single-field layout.</p>
+        </div>
+        <div>
+          <h3>Which heart rate zones does it use?</h3>
+          <p>Yours: the running zones already set on your watch.</p>
+        </div>
+        <div>
+          <h3>How does JData Race work out if I’m ahead?</h3>
+          <p>It compares you with an even pace to your goal. It doesn’t read PacePro plans, because Garmin doesn’t share them with apps.</p>
+        </div>
+        <div>
+          <h3>Kilometres or miles?</h3>
+          <p>Whichever your watch is set to. The text appears in English or Spanish.</p>
+        </div>
+      </div>
+    </section>
+
+    <figure class="fila">
+      <p class="dia" aria-hidden="true">RACE DAY</p>
+      <img src="/fotos/fila.webp" srcset="/fotos/fila-960.webp 960w, /fotos/fila.webp 1920w" sizes="(max-aspect-ratio: 11/10) 100vw, min(100vw, 1500px)" width="1920" height="720" alt="Four watches side by side: Arc, Race, Tide and Lanes. Above the second one, JData Race, it says Race Day" loading="lazy" decoding="async">
+      <figcaption aria-hidden="true"><span>Arc<small>JData Screens</small></span><span>Race<small>JData Race</small></span><span>Tide<small>JData Screens</small></span><span>Lanes<small>JData Screens</small></span></figcaption>
+    </figure>
+    </div>
+  </main>
+  <footer class="pie">
+    <p>Made by <a href="https://jgracia.es" rel="author">Jose Gracia</a>. An independent project, not affiliated with Garmin.</p>
+    <p>Typeface: Saira Extra Condensed, under the <a href="/fuentes/OFL.txt">OFL licence</a>.</p>
+  </footer>
+</body>
+</html>
