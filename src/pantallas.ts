@@ -57,6 +57,14 @@ class Lienzo {
     this.c.fillRect(0, 0, 360, 360);
   }
 
+  /** Filo negro: el cristal repite el último píxel fuera de la pantalla. */
+  borde() {
+    this.c.globalAlpha = 1;
+    this.c.lineWidth = 2;
+    this.c.strokeStyle = NEGRO;
+    this.c.strokeRect(0, 0, 360, 360);
+  }
+
   parte(p: Parte) {
     const {foco, fuerza} = this.estado;
     this.c.globalAlpha = !foco || foco === p ? 1 : 1 - 0.68 * fuerza;
@@ -276,5 +284,6 @@ export function creaPantalla(canvas: HTMLCanvasElement) {
   return (e: Estado) => {
     lienzo.empieza(e);
     DISENOS[e.diseno](lienzo, e);
+    lienzo.borde();
   };
 }
