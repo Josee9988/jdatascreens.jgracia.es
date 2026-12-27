@@ -8,7 +8,7 @@ function datosEstructurados() {
   const autor = {'@id': 'https://jgracia.es/#person'};
   const app = (id: string, name: string, description: string, url: string | null) => ({
     '@type': 'SoftwareApplication', '@id': `${web.url}/#${id}`, name, description, url: `${web.url}/`, inLanguage: ['es', 'en'],
-    applicationCategory: 'SportsApplication', operatingSystem: 'Connect IQ', availableOnDevice: 'Garmin Forerunner 265S',
+    applicationCategory: 'SportsApplication', operatingSystem: 'Connect IQ', availableOnDevice: 'Relojes Garmin con Connect IQ',
     image: `${web.url}/fotos/compartir.jpg`, author: autor, ...(url && {installUrl: url}),
   });
   return JSON.stringify({

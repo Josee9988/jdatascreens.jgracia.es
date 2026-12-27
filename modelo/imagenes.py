@@ -26,7 +26,7 @@ d.text((290, 262), "JData", font=letra(120, "Bold"), fill="#fff", anchor="ls")
 d.text((126, 640), "Tu carrera,", font=letra(250, "Bold"), fill="#fff", anchor="ls")
 d.text((126, 868), "de un vistazo.", font=letra(250, "Bold"), fill="#3ddc84", anchor="ls")
 d.text((132, 1010), "Pantallas de carrera para", font=letra(84, "Medium"), fill="#cfd4da", anchor="ls")
-d.text((132, 1108), "Garmin Forerunner 265S", font=letra(84, "Medium"), fill="#cfd4da", anchor="ls")
+d.text((132, 1108), "relojes Garmin", font=letra(84, "Medium"), fill="#cfd4da", anchor="ls")
 im.resize((1200, 630), Image.LANCZOS).save(publica / "fotos" / "compartir.jpg", quality=88, optimize=True)
 
 for nombre, n in (("apple-touch-icon", 180), ("favicon-96", 96)):
