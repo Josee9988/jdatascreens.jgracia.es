@@ -22,8 +22,9 @@ function mideSecciones() {
     return {inicio, fijo: Math.max(1, s.offsetHeight - fijos[i].offsetHeight), fin: secciones[i + 1]?.offsetTop ?? Infinity};
   });
 }
+/** En iPhone el scroll rebota por encima del principio y da valores negativos: cuentan como 0. */
 function posicion() {
-  const y = scrollY, i = Math.max(0, tramos.findLastIndex((s) => y >= s.inicio)), {inicio, fijo, fin} = tramos[i];
+  const y = Math.max(0, scrollY), i = Math.max(0, tramos.findLastIndex((s) => y >= s.inicio)), {inicio, fijo, fin} = tramos[i];
   if (y - inicio <= fijo || fin === Infinity) return i + FIJA * Math.min(1, (y - inicio) / fijo);
   return i + FIJA + (1 - FIJA) * Math.min(1, (y - inicio - fijo) / Math.max(1, fin - inicio - fijo));
 }
@@ -176,12 +177,12 @@ export async function arranca(fija: () => void) {
     const meta = posicion(), quieta = Math.abs(meta - t) < 1e-4 && ahora - empieza > 2500;
     if (quieta && ahora - ultimo < 30) return; // en reposo basta con la mitad de fotogramas
     ultimo = ahora;
-    const dt = Math.min(.1, (ahora - antes) / 1000);
+    const dt = Math.max(0, Math.min(.1, (ahora - antes) / 1000)); // el primer fotograma puede llevar una hora anterior al arranque
     antes = ahora;
     t += (meta - t) * (1 - Math.exp(-dt * 8));
     if (!pausa) vida += dt;
 
-    const entra = 1 - (1 - Math.min(1, (ahora - empieza) / 1500)) ** 4;
+    const entra = 1 - (1 - Math.max(0, Math.min(1, (ahora - empieza) / 1500))) ** 4;
     const p = pulso(t) + .006 * Math.sin(vida * 1.1), tipo = diseno(t), enDatos = t > 4.7 && t < 5.75;
     if (enDatos && !pausa) repasa(ahora);
 
