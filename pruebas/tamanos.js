@@ -1,6 +1,7 @@
 /**
  * Revisa el reparto de la página en muchos tamaños de ventana. Con `npm start` en marcha, en la consola del navegador:
- *   (await import('/pruebas/tamanos.js')).revisa()
+ *   (await import('/pruebas/tamanos.js')).revisa()                    // en español
+ *   (await import('/pruebas/tamanos.js')).revisa(undefined, '/en/')   // en inglés
  * Devuelve la lista de fallos: texto sobre la esfera, fuera de la ventana o encima de otro texto.
  */
 export const TAMANOS = [

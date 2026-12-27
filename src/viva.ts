@@ -2,6 +2,7 @@
 import {Color} from 'three';
 import {eligeDatos, huecos, reloj, repasa, valores} from './datos';
 import {adelanto, diseno, ESCENAS, FIJA, luz, pose, pulso, suave, type Encaje} from './guion';
+import {ingles} from './idioma';
 import {anguloZona, creaPantalla, HUECOS_DE_FABRICA, type Estado, type Parte} from './pantallas';
 import {creaReloj, type Reloj} from './reloj';
 
@@ -166,7 +167,7 @@ export async function arranca(fija: () => void) {
   const boton = $<HTMLButtonElement>('#pausa');
   boton.addEventListener('click', () => {
     pausa = !pausa;
-    boton.setAttribute('aria-label', pausa ? 'Reanudar el movimiento' : 'Parar el movimiento');
+    boton.setAttribute('aria-label', (ingles ? ['Pause motion', 'Resume motion'] : ['Parar el movimiento', 'Reanudar el movimiento'])[Number(pausa)]);
     boton.classList.toggle('parado', pausa);
   });
   eligeDatos(() => dibujada = 0);

@@ -1,5 +1,7 @@
 // Las pantallas de JData, dibujadas en un canvas con las mismas medidas y colores que la app (coordenadas de 360 x 360).
 
+import {ingles} from './idioma';
+
 export const ZONAS = ['#d3dbe4', '#35a7ff', '#3ddc84', '#ffb020', '#ff5a4d'];
 const APAGADA = ['#63676e', '#32597b', '#33654c', '#6c552d', '#70403f'];
 const RESTO = ['#8b9199', '#2c6fa3', '#328c5a', '#a2752a', '#a34a42'];
@@ -11,8 +13,12 @@ export type Dato = 'ritmo' | 'medio' | 'distancia' | 'tiempo' | 'ritmoVuelta' | 
   | 'cadencia' | 'pulsoMedio' | 'pulsoMaximo' | 'calorias' | 'desnivel' | 'hora';
 export type Parte = Hueco | 'pulso' | 'zona' | 'adelanto' | 'indicador' | 'final';
 
-/** Etiqueta corta que enseña el reloj junto a cada dato. */
-export const ETIQUETA: Record<Dato, string> = {
+/** Etiqueta corta que enseña el reloj junto a cada dato: la misma que en la app, en cada idioma. */
+export const ETIQUETA: Record<Dato, string> = ingles ? {
+  ritmo: 'pace', medio: 'avg', distancia: 'km', tiempo: 'time', ritmoVuelta: 'lap', distanciaVuelta: 'lap km',
+  tiempoVuelta: 'lap time', cadencia: 'spm', pulsoMedio: 'avg HR', pulsoMaximo: 'max HR', calorias: 'kcal',
+  desnivel: 'm climb', hora: 'clock',
+} : {
   ritmo: 'ritmo', medio: 'medio', distancia: 'km', tiempo: 'tiempo', ritmoVuelta: 'vuelta', distanciaVuelta: 'km vuelta',
   tiempoVuelta: 't. vuelta', cadencia: 'ppm', pulsoMedio: 'pulso med.', pulsoMaximo: 'pulso máx.', calorias: 'kcal',
   desnivel: 'm subida', hora: 'hora',
@@ -254,16 +260,16 @@ function carrera(s: Lienzo, e: Estado) {
   s.texto(180, 168, 114, v.ritmo);
   s.parte('izquierda');
   s.texto(110, 217, 50, v.medio);
-  s.rotulo(110, 238, 'medio', 23);
+  s.rotulo(110, 238, ETIQUETA.medio, 23);
   s.parte('derecha');
   s.texto(246, 217, v.tiempo.length < 6 ? 50 : 44, v.tiempo);
-  s.rotulo(246, 238, 'tiempo', 23);
+  s.rotulo(246, 238, ETIQUETA.tiempo, 23);
   s.parte('pulso');
   s.corazon(69.8, 250.8, 48 / 42, color);
   s.texto(101.4, 281, 48, ppm(e.pulso), color, 'left');
   s.parte('final');
   s.texto(242, 281, 46, e.final);
-  s.rotulo(242, 301, 'final', 23);
+  s.rotulo(242, 301, ingles ? 'finish' : 'final', 23);
   s.parte('adelanto');
   const n = Math.round(Math.abs(e.adelanto));
   s.texto(168, 329, 44, `${e.adelanto >= 0 ? '+' : '-'}${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`, bien);

@@ -3,7 +3,7 @@
 Web de presentación de **JData Screens** y **JData Race**, dos pantallas de carrera para relojes Garmin.
 Un reloj en 3D gira con el scroll y enseña cada pantalla, con los datos en movimiento.
 
-Hecha con [Vite](https://vite.dev), [Three.js](https://threejs.org) y TypeScript. Es una sola página estática, sin CDN ni rastreadores.
+Hecha con [Vite](https://vite.dev), [Three.js](https://threejs.org) y TypeScript. Es estática, sin CDN ni rastreadores. Está en español (`/`) y en inglés (`/en/`); nadie va al inglés sin elegirlo.
 
 ## Antes de publicar
 
@@ -24,7 +24,8 @@ Mientras un enlace sea `null`, su botón sale desactivado y `npm run build` lo a
 
 | Carpeta | Contenido |
 | --- | --- |
-| `index.html` | Todos los textos |
+| `index.html` | Todos los textos, en español |
+| `i18n/en.ts` | Los mismos textos en inglés. De aquí sale `/en/`; si falta alguno, `npm run build` se detiene y dice cuál |
 | `src/guion.ts` | Dónde está el reloj en cada punto del scroll, el pulso y la luz |
 | `src/viva.ts` | Une el scroll, el reloj y los nombres de los datos, y reparte el espacio en cada tamaño de ventana |
 | `src/reloj.ts` | El reloj 3D: materiales, luces y fondo |

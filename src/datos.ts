@@ -1,11 +1,12 @@
 // Datos de ejemplo que enseña el reloj y la elección de "13 datos. Tú eliges."
+import {ingles} from './idioma';
 import {ETIQUETA, HUECOS_DE_FABRICA, type Dato, type Hueco} from './pantallas';
 
 export const reloj = (seg: number) => {
   const h = Math.floor(seg / 3600), m = Math.floor(seg / 60) % 60, s = String(Math.floor(seg) % 60).padStart(2, '0');
   return h ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`;
 };
-const coma = (n: number) => n.toFixed(2).replace('.', ',');
+const coma = (n: number) => ingles ? n.toFixed(2) : n.toFixed(2).replace('.', ',');
 const RITMO = [292, 291, 289, 288, 288, 287, 286, 288, 290, 291, 289, 287];
 
 export function valores(seg: number, carrera = false): Record<Dato, string> {
@@ -32,7 +33,8 @@ export function eligeDatos(cambia: () => void) {
     const dato = b.dataset.dato as Dato;
     elegido = true;
     huecos[actual().value as Hueco] = dato;
-    aviso.textContent = `Hueco ${actual().parentElement!.textContent!.trim().toLowerCase()}: ${b.textContent}. El reloj enseña ${valores(270)[dato]} ${ETIQUETA[dato]}.`;
+    const hueco = actual().parentElement!.textContent!.trim(), enseña = `${valores(270)[dato]} ${ETIQUETA[dato]}`;
+    aviso.textContent = ingles ? `${hueco} slot: ${b.textContent}. The watch shows ${enseña}.` : `Hueco ${hueco.toLowerCase()}: ${b.textContent}. El reloj enseña ${enseña}.`;
     marca();
     cambia();
   }));

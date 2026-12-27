@@ -59,6 +59,10 @@ main:focus { outline: none; }
 .marca { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 700; font-size: 29px; text-decoration: none; }
 .marca svg { width: 32px; height: 32px; }
 .acciones { display: flex; gap: 8px; }
+.idiomas { display: flex; font-size: 21px; }
+.idiomas a { display: grid; place-items: center; min-width: 34px; min-height: 44px; color: #b4bbc5; text-decoration: none; }
+.idiomas a:hover { color: #fff; }
+.idiomas a[aria-current] { color: #fff; font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
 .ir, #pausa { display: grid; place-items: center; min-height: 44px; border: 0; border-radius: 9px; color: #04070d; }
 .ir { padding: 0 18px 2px; background: var(--zona); font-weight: 700; text-decoration: none; }
 #pausa { width: 44px; background: #1b2027; color: #fff; cursor: pointer; display: none; }
@@ -188,6 +192,15 @@ h1 span, .lateral h2 span { display: block; }
 }
 @media (max-aspect-ratio: 11/10) and (max-height: 720px) {
   #datos .fijo > p:not(.oculto) { display: none; }
+}
+
+@media (max-width: 400px) {
+  .acciones { gap: 5px; }
+  .idiomas a { min-width: 28px; }
+  .ir { padding: 0 13px 2px; }
+}
+@media (max-width: 345px) {
+  .marca { font-size: 0; gap: 0; }
 }
 
 /* Móvil en horizontal y zoom alto: poco alto, así que cada escena se queda con lo esencial */
