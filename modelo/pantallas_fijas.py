@@ -1,10 +1,17 @@
-"""Pantallas y grabado para las fotos fijas (fotos.py). Uso: python3 modelo/pantallas_fijas.py <carpeta del vídeo> <salida>"""
+"""Pantallas y grabado para las fotos fijas (fotos.py). Uso: python3 modelo/pantallas_fijas.py <carpeta del vídeo> <salida> [en]"""
 import pathlib, sys
 
 origen, salida = sys.argv[1], pathlib.Path(sys.argv[2])
 sys.dont_write_bytecode = True
 sys.path.insert(0, origen)
 import pantallas as P, texturas as X
+
+if sys.argv[3:] == ["en"]:  # las mismas etiquetas que la app en inglés, y punto decimal
+    EN = {"medio": "avg", "tiempo": "time", "final": "finish"}
+    texto, ancho = P.Pantalla.text, P.Pantalla.width
+    ingles = lambda s: EN.get(s, s.replace(",", "."))
+    P.Pantalla.text = lambda self, x, y, size, s, *a, **k: texto(self, x, y, size, ingles(s), *a, **k)
+    P.Pantalla.width = lambda self, size, s, *a, **k: ancho(self, size, ingles(s), *a, **k)
 
 salida.mkdir(parents=True, exist_ok=True)
 v = dict(pace="4:48", avg="4:56", dist="8,42", time="41:30")
@@ -15,3 +22,14 @@ P.carrera(con(.91, pace="4:12", avg="4:14", dist="12,65", time="52:38", final="1
 P.marea(con(.70), .70, px=1280).save(salida / "marea.png")
 P.calles(con(.76), .76, px=1280).save(salida / "calles.png")
 X.grabado(salida / "grabado.png", 2048)
+
+# Foto de los cuatro relojes: el fotograma del vídeo en el que están en fila (render.py -- <salida>/fila <destino> 1366 1367 final)
+F = 1366
+fila = salida / "fila"
+fila.mkdir(exist_ok=True)
+X.dibuja(F / X.T.FPS, 1680).save(fila / f"{F}.png")
+X.dibuja(F / X.T.FPS, 1680).save(fila / "0200.png")
+for d in ("carrera", "marea", "calles"):
+    for n in (1260, F):
+        X.fila(F / X.T.FPS, d, 1680).save(fila / f"{d}-{n}.png")
+X.grabado(fila / "grabado.png")
