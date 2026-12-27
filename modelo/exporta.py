@@ -84,6 +84,9 @@ for o in piezas:
     o.select_set(True)
 bpy.context.view_layer.objects.active = piezas[0]
 bpy.ops.object.bake(type="AO", target="VERTEX_COLORS")
+# El dorso es un disco con pocos vértices: con sombra saldría una estrella en el centro
+for c in bpy.data.objects["Dorso"].data.color_attributes["Color"].data:
+    c.color = (1, 1, 1, 1)
 
 total = 0
 for o in piezas:
