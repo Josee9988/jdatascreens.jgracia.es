@@ -1,6 +1,6 @@
 """Exporta el reloj del vídeo a GLB para la web, con menos polígonos y las sombras horneadas en los vértices.
 
-Uso: blender -b --factory-startup -P modelo/exporta.py -- <carpeta con reloj.py> <salida.glb>
+Uso: blender -b --factory-startup -P modelo/exporta.py -- <carpeta con reloj.py> <salida.glb>, y después modelo/comprime.mjs
 Los materiales se recrean en Three.js (src/reloj.ts): aquí solo viajan la forma, los UV y la oclusión.
 """
 import pathlib, sys

@@ -75,7 +75,8 @@ function reparte(r: Reloj): Reparto {
     });
   } else {
     const margen = parseFloat(getComputedStyle(fijos[0]).paddingLeft);
-    if (alto <= 520) base.cerca = 1.95 * px * 25 / (alto / 2 - $<HTMLElement>('.barra').offsetHeight - 2);
+    // En ventanas bajas o estrechas el reloj se queda por debajo de la cabecera
+    if (alto <= 520 || ancho < 1100) base.cerca = 1.95 * px * 25 / (alto / 2 - $<HTMLElement>('.barra').offsetHeight - 2);
     // Lo que queda a la izquierda del reloj en las escenas con el texto al lado
     const columna = [0, 5, 6].map((t) => {
       const p = pose(t, null, cmAncho, base.cerca), escala = px * 25 / p.dist;
@@ -140,12 +141,12 @@ function desvanece(t: number) {
   });
 }
 
-export async function arranca(fija: () => void) {
-  await Promise.all(['700', '500'].map((w) => document.fonts.load(`${w} 40px "Saira Extra Condensed"`)));
+export async function arranca(contexto: WebGL2RenderingContext, modelo: Promise<Response>, fija: () => void) {
+  await Promise.all(['700', '500'].map((w) => document.fonts.load(`${w} 40px "JData Condensed"`)));
   const lienzo = document.createElement('canvas');
   lienzo.width = lienzo.height = tactil ? 1024 : 1280;
   const dibuja = creaPantalla(lienzo);
-  const r = await creaReloj(lienzo3D, lienzo, 'jdatascreens.jgracia.es', tactil);
+  const r = await creaReloj(contexto, modelo, lienzo, 'jdatascreens.jgracia.es', tactil);
   raiz.classList.add('viva');
 
   let m = reparte(r);

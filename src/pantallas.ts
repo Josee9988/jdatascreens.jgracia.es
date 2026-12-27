@@ -1,6 +1,6 @@
 // Las pantallas de JData, dibujadas en un canvas con las mismas medidas y colores que la app (coordenadas de 360 x 360).
 
-import {ingles} from './idioma';
+import {ingles} from './ingles';
 
 export const ZONAS = ['#d3dbe4', '#35a7ff', '#3ddc84', '#ffb020', '#ff5a4d'];
 const APAGADA = ['#63676e', '#32597b', '#33654c', '#6c552d', '#70403f'];
@@ -98,7 +98,7 @@ class Lienzo {
   }
 
   private fuente(px: number, negrita: boolean) {
-    this.c.font = `${negrita ? 700 : 500} ${px}px "Saira Extra Condensed"`;
+    this.c.font = `${negrita ? 700 : 500} ${px}px "JData Condensed"`;
   }
 
   ancho(px: number, s: string, negrita = true) {

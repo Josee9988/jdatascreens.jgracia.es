@@ -1,6 +1,3 @@
-/** La página en inglés (/en/) lleva lang="en" en el HTML. */
-export const ingles = document.documentElement.lang === 'en';
-
 /** Con una dirección como /en/#guia, salta a la sección sin recorrer toda la página. */
 export const vaASeccion = () => document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior: 'instant'});
 

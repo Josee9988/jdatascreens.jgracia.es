@@ -4,8 +4,7 @@ import {
   MeshPhysicalMaterial, NeutralToneMapping, NoColorSpace, PerspectiveCamera, PlaneGeometry, PMREMGenerator, RepeatWrapping,
   Scene, ShaderChunk, ShaderMaterial, SphereGeometry, SRGBColorSpace, Vector2, Vector3, WebGLRenderer,
 } from 'three';
-import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
-import {MeshoptDecoder} from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import {leeModelo} from './modelo';
 
 const LARGO_CORREA = 130.33; // mm, lo imprime modelo/exporta.py
 const PASO_RANURA = 2 * Math.PI / 5.2; // mm entre ranuras de la correa
@@ -79,15 +78,19 @@ function lienzo(ancho: number, alto = ancho) {
 /** Ranuras diagonales de la silicona, como mapa de normales de un solo paso que se repite a lo largo. */
 function ranuras() {
   const w = 1024, h = 64, [c, ctx] = lienzo(w, h), im = ctx.createImageData(w, h);
-  const altura = (u: number, v: number) => {
-    const x = (u - .5) * 17.5, mascara = Math.min(1, Math.max(0, (6.4 - Math.abs(x)) * 2));
-    return -mascara * ((Math.sin(3 * x + 2 * Math.PI * v) * .5 + .5) ** 3) * .15;
-  };
-  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
-    const u = i / w, v = j / h, e = 1 / w, f = 1 / h;
-    const dx = (altura(u + e, v) - altura(u - e, v)) / (2 * e * 17.5), dy = (altura(u, v + f) - altura(u, v - f)) / (2 * f * PASO_RANURA);
-    const n = new Vector3(-dx, -dy, 1).normalize(), k = (j * w + i) * 4;
-    im.data.set([(n.x * .5 + .5) * 255, (n.y * .5 + .5) * 255, (n.z * .5 + .5) * 255, 255], k);
+  // Alturas con una fila y una columna de más por lado, para restar vecinos
+  const fila = w + 2, alturas = new Float32Array(fila * (h + 2));
+  for (let i = 0; i < fila; i++) {
+    const x = ((i - 1) / w - .5) * 17.5, mascara = Math.min(1, Math.max(0, (6.4 - Math.abs(x)) * 2));
+    if (mascara) for (let j = 0; j < h + 2; j++) alturas[j * fila + i] = -mascara * ((Math.sin(3 * x + 2 * Math.PI * (j - 1) / h) * .5 + .5) ** 3) * .15;
+  }
+  for (let j = 0, k = 0; j < h; j++) for (let i = 0; i < w; i++, k += 4) {
+    const a = (j + 1) * fila + i + 1;
+    const dx = (alturas[a + 1] - alturas[a - 1]) * w / 35, dy = (alturas[a + fila] - alturas[a - fila]) * h / (2 * PASO_RANURA), n = 127.5 / Math.hypot(dx, dy, 1);
+    im.data[k] = 127.5 - dx * n;
+    im.data[k + 1] = 127.5 - dy * n;
+    im.data[k + 2] = 127.5 + n;
+    im.data[k + 3] = 255;
   }
   ctx.putImageData(im, 0, 0);
   const t = new CanvasTexture(c);
@@ -122,7 +125,7 @@ function grabado(web: string) {
     ctx.scale(k * .105, k * .105);
     for (let i = 0; i < 3; i++) calleJ(ctx, i);
     ctx.restore();
-    ctx.font = `500 ${2.75 * k}px "Saira Extra Condensed"`;
+    ctx.font = `500 ${2.75 * k}px "JData Condensed"`;
     ctx.letterSpacing = `${.13 * k}px`;
     ctx.textAlign = 'center';
     ctx.fillText(web, n / 2, n / 2 + 3 * k);
@@ -160,10 +163,14 @@ const FONDO = new ShaderMaterial({
 
 export interface Pose {giro: [number, number, number]; x: number; y: number; dist: number}
 
-export async function creaReloj(canvas: HTMLCanvasElement, pantalla: HTMLCanvasElement, web: string, movil: boolean) {
-  const renderer = new WebGLRenderer({canvas, antialias: true, powerPreference: 'high-performance'});
+/** Deja que el navegador atienda el scroll y los toques entre un paso y otro de la preparación. */
+const respira = () => new Promise<void>((r) => setTimeout(r));
+
+export async function creaReloj(context: WebGL2RenderingContext, modelo: Promise<Response>, pantalla: HTMLCanvasElement, web: string, movil: boolean) {
+  const renderer = new WebGLRenderer({canvas: context.canvas, context});
   renderer.toneMapping = NeutralToneMapping;
-  const gltf = await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('/modelo/reloj.glb');
+  renderer.debug.checkShaderErrors = import.meta.env.DEV; // en la web publicada no se para a preguntarlo
+  await respira();
 
   const textura = new CanvasTexture(pantalla);
   textura.flipY = false;
@@ -185,14 +192,11 @@ export async function creaReloj(canvas: HTMLCanvasElement, pantalla: HTMLCanvasE
     }),
   };
 
+  await respira();
   const escena = new Scene(), reloj = new Group();
   escena.environment = entorno(renderer);
-  gltf.scene.traverse((o) => {
-    if (!(o instanceof Mesh)) return;
-    const nombre = Object.keys(materiales).find((n) => o.name.startsWith(n) || o.parent?.name.startsWith(n));
-    if (nombre) o.material = materiales[nombre];
-  });
-  reloj.add(gltf.scene);
+  await respira();
+  reloj.add(await leeModelo(await modelo, materiales));
   reloj.rotation.order = 'ZYX'; // el mismo orden de giro que en Blender
   escena.add(reloj);
   const fondo = new Mesh(new PlaneGeometry(2, 2), FONDO);
@@ -204,13 +208,24 @@ export async function creaReloj(canvas: HTMLCanvasElement, pantalla: HTMLCanvasE
   let ancho = 1, alto = 1;
   const v = new Vector3();
 
+  // Los sombreadores se compilan en segundo plano y las texturas suben de una en una, para no bloquear la página
+  await renderer.compileAsync(escena, camara);
+  for (const p of renderer.info.programs ?? []) {
+    p.getUniforms();
+    await respira();
+  }
+  for (const {map, bumpMap, normalMap} of Object.values(materiales)) for (const t of [map, bumpMap, normalMap]) {
+    if (!t) continue;
+    renderer.initTexture(t);
+    await respira();
+  }
+
   return {
     textura,
     /** `visible`: centímetros mínimos que deben caber a lo ancho a 25 cm de distancia. */
     mide(w: number, h: number, visible: number) {
       [ancho, alto] = [w, h];
-      renderer.setPixelRatio(Math.min(devicePixelRatio, movil ? 1.75 : 2));
-      renderer.setSize(w, h, false);
+      renderer.setDrawingBufferSize(w, h, Math.min(devicePixelRatio, movil ? 1.75 : 2));
       camara.aspect = w / h;
       const cm = Math.max(5.96, visible / camara.aspect);
       camara.fov = 2 * Math.atan(cm / 50) * 180 / Math.PI;

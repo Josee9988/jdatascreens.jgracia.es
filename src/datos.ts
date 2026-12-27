@@ -1,5 +1,5 @@
 // Datos de ejemplo que enseña el reloj y la elección de "13 datos. Tú eliges."
-import {ingles} from './idioma';
+import {ingles} from './ingles';
 import {ETIQUETA, HUECOS_DE_FABRICA, type Dato, type Hueco} from './pantallas';
 
 export const reloj = (seg: number) => {
