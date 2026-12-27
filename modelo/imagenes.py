@@ -16,8 +16,18 @@ def logo(d, x, y, k):
         d.arc([x + (30 - r) * k, y + (32.5 - r) * k, x + (30 + r) * k, y + (32.5 + r) * k], 0, 180, fill=c, width=round(w * k))
 
 for f in sorted(fotos.glob("*.png")):
-    if f.stem != "compartir":
+    if f.stem not in ("compartir", "final", "final-movil"):
         Image.open(f).convert("RGB").save(publica / "fotos" / f"{f.stem}.webp", quality=80, method=6)
+
+# Escena final: la foto de Race con el reloj a la derecha. El fondo de la izquierda se estira para hacer sitio al texto.
+f = Image.open(fotos / "carrera.png").convert("RGB")
+corte, hueco, k = 400, 640, 1.12
+g = f.resize((round(1600 * k), round(900 * k)), Image.LANCZOS).crop((0, 54, round(1600 * k), 954))
+c = round(corte * k)
+final = Image.new("RGB", (1600, 900))
+final.paste(g.crop((0, 0, c, 900)).resize((hueco, 900), Image.BICUBIC), (0, 0))
+final.paste(g.crop((c, 0, c + 1600 - hueco, 900)), (hueco, 0))
+final.save(publica / "fotos" / "final.webp", quality=80, method=6)
 
 im = Image.open(fotos / "compartir.png").convert("RGB").resize((2400, 1260), Image.LANCZOS)
 d = ImageDraw.Draw(im)

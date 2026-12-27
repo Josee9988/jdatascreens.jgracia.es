@@ -30,18 +30,19 @@ export function curva(t: number, k: Claves) {
 }
 
 // Cada cambio de pantalla es una vuelta entera, y la pantalla cambia cuando el reloj está de espaldas.
-const GIRO_Y: Claves = [[0, -30], [.6, -22], [1, -13], [1.6, 11], [2, 346], [2.6, 371], [3, 706], [3.6, 730], [4, 1066], [4.6, 1090], [5, 1424], [5.6, 1432], [6, 1638], [6.6, 1646]];
+// En la última vuelta se para un poco en el dorso grabado y acaba de frente, con Race.
+const GIRO_Y: Claves = [[0, -30], [.6, -22], [1, -13], [1.6, 11], [2, 346], [2.6, 371], [3, 706], [3.6, 730], [4, 1066], [4.6, 1090], [5, 1424], [5.6, 1432], [5.76, 1637], [5.87, 1650], [6, 1788], [6.6, 1808]];
 const GIRO_X: Claves = [[0, 7], [1, -4], [1.6, 3], [2, -3], [2.6, 4], [3, -3], [3.6, 4], [4, -3], [4.6, 4], [5, -5], [5.6, -3], [6, 2]];
 const GIRO_Z: Claves = [[0, 8], [1, 2], [2, 0], [3, 2], [4, 1], [5, -3], [6, 0]];
 const LEJOS: Claves = [[0, 21.5], [1, 25.5], [1.6, 25.5], [1.8, 23], [2, 25.5], [2.6, 25.5], [2.8, 23], [3, 25.5], [3.6, 25.5], [3.8, 23], [4, 25.5], [4.6, 25.5], [5, 20], [5.6, 20], [6, 20.5]];
 const LADO: Claves = [[0, 2.25], [.6, 1.8], [1, 0], [4.6, 0], [5, 1.95], [5.6, 1.95], [6, 1.75]];
-const PULSO: Claves = [[0, .30], [.6, .32], [1, .36], [1.6, .57], [2, .84], [2.6, .93], [3, .54], [3.6, .73], [4, .66], [4.6, .78], [5, .70], [6, .70]];
+const PULSO: Claves = [[0, .30], [.6, .32], [1, .36], [1.6, .57], [2, .84], [2.6, .93], [3, .54], [3.6, .73], [4, .66], [4.6, .78], [5, .70], [5.6, .70], [6, .88], [6.6, .93]];
 const ADELANTO: Claves = [[2.05, -12], [2.45, 24]];
-const DISENOS: Diseno[] = ['arco', 'carrera', 'marea', 'calles', 'arco'];
+const DISENOS: Diseno[] = ['arco', 'carrera', 'marea', 'calles', 'arco', 'carrera'];
 
 export const pulso = (t: number) => curva(t, PULSO);
 export const adelanto = (t: number) => curva(t, ADELANTO);
-export const diseno = (t: number) => DISENOS[Math.max(0, Math.min(4, Math.floor((curva(t, GIRO_Y) + 180) / 360)))];
+export const diseno = (t: number) => DISENOS[Math.max(0, Math.min(DISENOS.length - 1, Math.floor((curva(t, GIRO_Y) + 180) / 360)))];
 
 const rad = Math.PI / 180;
 /** Distancia y altura del reloj en una escena, para llenar el hueco que deja el texto. */

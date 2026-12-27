@@ -19,7 +19,6 @@ FOTOS = {
     "carrera": ("carrera", ZONA[4], (3, 8, 1), (0, 25.5), (.1, 25)),
     "marea": ("marea", ZONA[3], (3, 8, 1), (0, 25.5), (.1, 25)),
     "calles": ("calles", ZONA[3], (3, 8, 1), (0, 25.5), (.1, 25)),
-    "final": ("arco", ZONA[3], (2, 198, 0), (1.75, 20.5), (.2, 27)),
 }
 
 def foto(nombre, vertical, pantalla, luz, giro, x, y, dist, alto, ancho_px, alto_px):
