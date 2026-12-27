@@ -216,7 +216,7 @@ export async function arranca(fija: () => void) {
     if (tono !== ultimoTono) raiz.style.setProperty('--zona', ultimoTono = tono);
   }
 
-  // No se dibuja con la pestaña oculta ni cuando las preguntas tapan el reloj
+  // No se dibuja con la pestaña oculta ni cuando la guía y las preguntas tapan el reloj
   let tapado = false;
   const revisa = () => {
     const seguir = !document.hidden && !tapado;
@@ -227,9 +227,9 @@ export async function arranca(fija: () => void) {
     enMarcha = seguir;
   };
   document.addEventListener('visibilitychange', revisa);
-  const preguntas = $<HTMLElement>('#preguntas');
+  const lectura = $<HTMLElement>('#lectura');
   addEventListener('scroll', () => {
-    const ahora = preguntas.getBoundingClientRect().top <= 0;
+    const ahora = lectura.getBoundingClientRect().top <= 0;
     if (ahora !== tapado) {
       tapado = ahora;
       revisa();

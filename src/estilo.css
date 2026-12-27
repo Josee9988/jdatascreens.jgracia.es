@@ -111,7 +111,41 @@ h1 span, .lateral h2 span { display: block; }
 .video { position: relative; padding: 12vh var(--margen); background: var(--fondo); }
 .video video { display: block; width: 100%; height: auto; max-width: 1400px; margin: auto; border-radius: 14px; }
 
-.preguntas, .pie { position: relative; z-index: 2; background: var(--fondo); }
+#lectura, .pie { position: relative; z-index: 2; background: var(--fondo); }
+.guia { padding: 14vh var(--margen) 0; font-size: 1.05em; }
+.guia > h2 { font-size: clamp(42px, 3.6em, 124px); max-width: 9em; }
+.pasos { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2em 3.4em; margin-top: 1.4em; }
+.pasos ol { flex: 1 1 13em; padding: 0; list-style: none; counter-reset: paso; font-size: 1.3em; line-height: 1.2; }
+.pasos li { counter-increment: paso; position: relative; padding: .34em 0 .34em 1.7em; }
+.pasos li::before { content: counter(paso); position: absolute; left: 0; font-weight: 700; color: #ffb020; font-size: 1.5em; line-height: .8; }
+.pasos strong { color: #ff5a4d; }
+.botones { flex: 0 1 15em; min-width: 0; width: 15em; }
+.botones circle { fill: #000; stroke: #4a5360; stroke-width: 10; }
+.botones path { stroke: #6d7785; stroke-width: 13; stroke-linecap: round; fill: none; }
+.botones path.up { stroke: #ffb020; }
+.botones path.start { stroke: #ff5a4d; }
+.botones text { fill: var(--suave); font-size: 21px; }
+.botones text.up { fill: #ffb020; font-weight: 700; font-size: 28px; }
+.botones text.start { fill: #ff5a4d; font-weight: 700; font-size: 28px; }
+.ajustes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr)); gap: 0 3em; margin-top: .4em; }
+.ajustes > div { display: grid; grid-row: span 3; grid-template-rows: subgrid; margin-top: 2.2em; }
+.ajustes h3 { font-size: 1.9em; color: #ffb020; }
+.de-race h3 { color: #ff5a4d; }
+.ajustes > div > p { margin-top: .35em; max-width: 24em; color: var(--suave); }
+.capturas { display: flex; gap: 1.6em; margin-top: 1.1em; padding: 0 .35em; }
+.capturas figure { flex: 0 1 9.6em; }
+.capturas img { display: block; width: 100%; height: auto; border-radius: 50%; box-shadow: 0 0 0 .35em #23272e; }
+.capturas figcaption { margin-top: .75em; text-align: center; line-height: 1.1; text-wrap: balance; }
+.notas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr)); gap: .8em 3em; margin-top: 2.2em; color: var(--suave); }
+.notas p { max-width: 30em; }
+.notas strong { color: #fff; }
+.fila { position: relative; max-width: 1500px; margin: 0 auto; padding-bottom: 1.4em; }
+.fila img { display: block; width: 100%; height: auto; mask: linear-gradient(transparent, #000 14%, #000 84%, transparent), linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-composite: intersect; }
+.fila figcaption { position: relative; height: 1.2em; margin-top: -.5em; font-weight: 700; font-size: clamp(18px, 1.3em, 34px); }
+.fila span { position: absolute; left: 16.5%; translate: -50% 0; }
+.fila span:nth-child(2) { left: 38%; }
+.fila span:nth-child(3) { left: 61.1%; }
+.fila span:nth-child(4) { left: 83.3%; }
 .preguntas { padding: 14vh var(--margen) 10vh; display: grid; grid-template-columns: minmax(6em, 1fr) 2.2fr; gap: 1.6em 3em; font-size: 1.05em; }
 .preguntas h2 { font-size: clamp(42px, 3.2em, 110px); }
 .respuestas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14em), 1fr)); gap: 1.7em 2.6em; }
@@ -145,7 +179,8 @@ h1 span, .lateral h2 span { display: block; }
   .apps { gap: .8em 1.6em; margin-top: .6em; width: 100%; }
   .apps > div { flex: 1 1 15em; gap: .3em; }
   .preguntas { grid-template-columns: 1fr; padding-top: 9vh; }
-  .preguntas h2 { font-size: clamp(38px, 2.4em, 80px); }
+  .preguntas h2, .guia > h2 { font-size: clamp(38px, 2.4em, 80px); }
+  .guia { padding-top: 9vh; }
 }
 @media (max-aspect-ratio: 11/10) and (max-height: 720px) {
   #datos .fijo > p:not(.oculto) { display: none; }
@@ -163,15 +198,15 @@ h1 span, .lateral h2 span { display: block; }
   .huecos { margin-top: .2em; }
   .elige { font-size: 1.12em; margin-top: 0; }
   .apps { gap: 10px 20px; margin-top: .7em; }
-  .preguntas { padding-top: 60px; }
+  .preguntas, .guia { padding-top: 60px; }
 }
 
 /* Sin 3D o con menos movimiento: una foto por escena */
 .foto, .esfera { display: none; }
 .fija .foto { display: block; }
 .fija #arco { --zona: #3ddc84; }
-.fija #carrera { --zona: #ff5a4d; }
-.fija :is(#marea, #calles, #datos, #final) { --zona: #ffb020; }
+.fija :is(#carrera, #final) { --zona: #ff5a4d; }
+.fija :is(#marea, #calles, #datos) { --zona: #ffb020; }
 .foto { position: absolute; inset: 0; z-index: -1; max-width: none !important; }
 .foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .fija .escena { height: auto; }

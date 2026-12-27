@@ -21,9 +21,9 @@ async function fija() {
   pinta();
 }
 
-// Sobre las preguntas, la cabecera lleva fondo para que el texto no pase por debajo
+// Sobre la guía y las preguntas, la cabecera lleva fondo para que el texto no pase por debajo
 new IntersectionObserver(([e]) => raiz.classList.toggle('leyendo', e.isIntersecting), {rootMargin: '0px 0px -92% 0px'})
-  .observe(document.querySelector('#preguntas')!);
+  .observe(document.querySelector('#lectura')!);
 
 const sin3D = new URLSearchParams(location.search).has('sin3d'); // para revisar esta versión: /?sin3d
 if (sin3D || matchMedia('(prefers-reduced-motion: reduce)').matches || !hay3D()) fija();
