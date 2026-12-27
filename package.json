@@ -5,10 +5,8 @@
   "type": "module",
   "scripts": {
     "start": "vite",
-    "build": "npm run build:site && npm run move-docs-to-build",
-    "build:site": "tsc --noEmit && vite build && du -sh docs",
-    "preview": "vite preview",
-    "move-docs-to-build": "node scripts/a-builds.mjs"
+    "build": "tsc --noEmit && vite build && du -sh docs",
+    "preview": "vite preview"
   },
   "author": {
     "name": "Jose Gracia",
