@@ -139,11 +139,15 @@ h1 span, .lateral h2 span { display: block; }
 .notas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr)); gap: .8em 3em; margin-top: 2.2em; color: var(--suave); }
 .notas p { max-width: 30em; }
 .notas strong { color: #fff; }
-.fila { position: relative; max-width: 1500px; margin: 0 auto; padding-bottom: 1.4em; }
+/* Cabe entera, con sus textos, al llegar al final de la página */
+.fila { container-type: inline-size; position: relative; max-width: max(640px, min(1500px, 146vh)); margin: 0 auto; padding-bottom: 1.4em; }
 .fila img { display: block; width: 100%; height: auto; mask: linear-gradient(transparent, #000 14%, #000 84%, transparent), linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-composite: intersect; }
-.fila figcaption { position: relative; height: 1.2em; margin-top: -.5em; font-weight: 700; font-size: clamp(18px, 1.3em, 34px); }
+.dia { position: relative; z-index: 1; width: max-content; margin: 0 0 -1.2% 38%; translate: -50% 0; padding-bottom: .16em; font-weight: 700; font-size: clamp(34px, 5.4cqw, 80px); line-height: 1; text-shadow: 0 0 .3em #ff5a4dcc, 0 0 .7em #ff5a4d88; }
+.dia::after { content: ""; position: absolute; left: 32%; right: 32%; bottom: 0; height: max(3px, .07em); border-radius: 9px; background: #ff5a4d; }
+.fila figcaption { position: relative; height: 1.9em; margin-top: -.5em; font-weight: 700; font-size: clamp(22px, 3.2cqw, 48px); line-height: 1; text-align: center; }
+.fila small { display: block; margin-top: .15em; font-weight: 500; font-size: max(15px, .56em); color: #a4acb7; white-space: nowrap; }
 .fila span { position: absolute; left: 16.5%; translate: -50% 0; }
-.fila span:nth-child(2) { left: 38%; }
+.fila span:nth-child(2) { left: 38%; color: #ff5a4d; }
 .fila span:nth-child(3) { left: 61.1%; }
 .fila span:nth-child(4) { left: 83.3%; }
 .preguntas { padding: 14vh var(--margen) 10vh; display: grid; grid-template-columns: minmax(6em, 1fr) 2.2fr; gap: 1.6em 3em; font-size: 1.05em; }
