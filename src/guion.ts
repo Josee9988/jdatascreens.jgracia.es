@@ -35,9 +35,6 @@ const GIRO_X: Claves = [[0, 7], [1, -4], [1.6, 3], [2, -3], [2.6, 4], [3, -3], [
 const GIRO_Z: Claves = [[0, 8], [1, 2], [2, 0], [3, 2], [4, 1], [5, -3], [6, 0]];
 const LEJOS: Claves = [[0, 21.5], [1, 25.5], [1.6, 25.5], [1.8, 23], [2, 25.5], [2.6, 25.5], [2.8, 23], [3, 25.5], [3.6, 25.5], [3.8, 23], [4, 25.5], [4.6, 25.5], [5, 20], [5.6, 20], [6, 20.5]];
 const LADO: Claves = [[0, 2.25], [.6, 1.8], [1, 0], [4.6, 0], [5, 1.95], [5.6, 1.95], [6, 1.75]];
-// En el móvil el reloj va centrado y arriba: distancia y altura (parte del alto de la ventana)
-const LEJOS_MOVIL: Claves = [[0, 22.5], [1, 25], [4.6, 25], [5, 30], [5.6, 30], [6, 27]];
-const ALTO_MOVIL: Claves = [[0, .08], [1, .1], [4.6, .1], [5, .235], [5.6, .235], [6, .2]];
 const PULSO: Claves = [[0, .30], [.6, .32], [1, .36], [1.6, .57], [2, .84], [2.6, .93], [3, .54], [3.6, .73], [4, .66], [4.6, .78], [5, .70], [6, .70]];
 const ADELANTO: Claves = [[2.05, -12], [2.45, 24]];
 const DISENOS: Diseno[] = ['arco', 'carrera', 'marea', 'calles', 'arco'];
@@ -47,11 +44,17 @@ export const adelanto = (t: number) => curva(t, ADELANTO);
 export const diseno = (t: number) => DISENOS[Math.max(0, Math.min(4, Math.floor((curva(t, GIRO_Y) + 180) / 360)))];
 
 const rad = Math.PI / 180;
-/** `compacto`: móvil o ventana vertical, con el reloj centrado arriba y el texto debajo. */
-export function pose(t: number, compacto: boolean, cmAncho: number, cmAlto: number): Pose {
+/** Distancia y altura del reloj en una escena, para llenar el hueco que deja el texto. */
+export interface Encaje {dist: number; y: number}
+
+/** `cerca`: distancia mínima, para que en ventanas muy bajas el reloj no se meta bajo la cabecera. Con `encajes` (ventanas verticales) el reloj va centrado en su hueco; sin ellos, en el sitio del guion. */
+export function pose(t: number, encajes: Encaje[] | null, cmAncho: number, cerca = 0): Pose {
   const giro: Pose['giro'] = [curva(t, GIRO_X) * rad, curva(t, GIRO_Y) * rad, curva(t, GIRO_Z) * rad];
-  if (compacto) return {giro, x: 0, y: cmAlto * curva(t, ALTO_MOVIL), dist: curva(t, LEJOS_MOVIL)};
-  return {giro, x: curva(t, LADO) * Math.min(1.1, cmAncho / 10.6), y: 0, dist: curva(t, LEJOS)};
+  if (encajes) {
+    const i = Math.min(encajes.length - 1, Math.floor(t)), a = encajes[i], b = encajes[i + 1] ?? a, q = suave(t, i + FIJA, i + 1);
+    return {giro, x: 0, y: a.y + (b.y - a.y) * q, dist: a.dist + (b.dist - a.dist) * q};
+  }
+  return {giro, x: curva(t, LADO) * Math.min(1.1, cmAncho / 10.6), y: 0, dist: Math.max(cerca, curva(t, LEJOS))};
 }
 
 const colores = ZONAS.map((z) => new Color(z));

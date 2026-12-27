@@ -200,7 +200,7 @@ export async function creaReloj(canvas: HTMLCanvasElement, pantalla: HTMLCanvasE
   fondo.renderOrder = -1;
   escena.add(fondo);
 
-  const camara = new PerspectiveCamera(14, 1, 5, 90);
+  const camara = new PerspectiveCamera(14, 1, 4, 300);
   let ancho = 1, alto = 1;
   const v = new Vector3();
 
