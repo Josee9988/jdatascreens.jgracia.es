@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>JData | Pantallas de carrera para Garmin Forerunner 265S</title>
+  <meta name="description" content="Ritmo, distancia, tiempo y pulso con su zona, de un vistazo. JData Screens para entrenar y JData Race para el día de carrera, en Connect IQ Store.">
+  <link rel="canonical" href="%WEB%/">
+  <meta name="theme-color" content="#04070d">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fuentes/SairaExtraCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fuentes/SairaExtraCondensed-Medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/modelo/reloj.glb" as="fetch" crossorigin>
+  <link rel="stylesheet" href="/src/estilo.css">
+</head>
+<body>
+  <a class="salta" href="#contenido">Saltar al contenido</a>
+  <canvas id="escena" aria-hidden="true"></canvas>
+  <svg id="lineas" aria-hidden="true"></svg>
+
+  <header class="barra">
+    <a class="marca" href="#inicio" aria-label="JData, ir al inicio">
+      <svg viewBox="2 2 56 56" aria-hidden="true"><use href="#logo-j"/></svg>JData
+    </a>
+    <a class="ir" href="#final">Conseguir</a>
+  </header>
+
+  <main id="contenido">
+    <section class="escena inicio" id="inicio" data-escena="inicio">
+      <div class="fijo">
+        <h1>Tu carrera, <span class="zona">de un vistazo.</span></h1>
+        <p>Pantallas de carrera para Garmin Forerunner&nbsp;265S. Tu ritmo, tu distancia, tu tiempo y tu pulso, todo a la vez.</p>
+      </div>
+    </section>
+
+    <section class="escena" id="arco" data-escena="arco">
+      <div class="fijo">
+        <div class="titulo">
+          <p class="app zona">JData Screens</p>
+          <h2>Arco</h2>
+          <p>Tus cinco zonas de pulso, en un arco sobre los datos.</p>
+        </div>
+        <ul class="datos">
+          <li data-parte="pequeno" data-x="117" data-y="72" data-lado="-1" data-alto="330">Distancia</li>
+          <li data-parte="grande" data-x="76" data-y="150" data-lado="-1" data-alto="500">Ritmo actual</li>
+          <li data-parte="izquierda" data-x="62" data-y="238" data-lado="-1" data-alto="710">Ritmo medio</li>
+          <li data-parte="derecha" data-x="300" data-y="238" data-lado="1" data-alto="710">Tiempo</li>
+          <li data-parte="pulso" data-zona data-lado="1" data-alto="270">Pulso y zona</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="escena" id="marea" data-escena="marea">
+      <div class="fijo">
+        <div class="titulo">
+          <p class="app zona">JData Screens</p>
+          <h2>Marea</h2>
+          <p>Las zonas suben a la vez por los dos bordes.</p>
+        </div>
+        <ul class="datos">
+          <li data-parte="pulso" data-x="118" data-y="70" data-lado="-1" data-alto="330">Pulso</li>
+          <li data-parte="zona" data-zona data-lado="1" data-alto="330">Zona</li>
+          <li data-parte="grande" data-x="72" data-y="146" data-lado="-1" data-alto="500">Ritmo actual</li>
+          <li data-parte="izquierda" data-x="64" data-y="226" data-lado="-1" data-alto="690">Ritmo medio</li>
+          <li data-parte="derecha" data-x="296" data-y="226" data-lado="1" data-alto="560">Tiempo</li>
+          <li data-parte="pequeno" data-x="238" data-y="294" data-lado="1" data-alto="780">Distancia</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="escena" id="calles" data-escena="calles">
+      <div class="fijo">
+        <div class="titulo">
+          <p class="app zona">JData Screens</p>
+          <h2>Calles</h2>
+          <p>Cada zona es una calle de la pista.</p>
+        </div>
+        <ul class="datos">
+          <li data-parte="pulso" data-x="285" data-y="62" data-lado="1" data-alto="230">Pulso</li>
+          <li data-parte="zona" data-zona data-lado="-1" data-alto="430">Zona</li>
+          <li data-parte="grande" data-x="347" data-y="140" data-lado="1" data-alto="400">Ritmo actual</li>
+          <li data-parte="izquierda" data-x="341" data-y="218" data-lado="1" data-alto="560">Ritmo medio</li>
+          <li data-parte="derecha" data-x="325" data-y="266" data-lado="1" data-alto="700">Tiempo</li>
+          <li data-parte="pequeno" data-x="293" data-y="312" data-lado="1" data-alto="840">Distancia</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="escena lateral" id="datos" data-escena="datos">
+      <div class="fijo">
+        <h2>13 datos. <span class="zona">Tú eliges.</span></h2>
+        <p>Cuatro huecos para lo que quieras ver. El pulso no se mueve de su sitio.</p>
+        <fieldset class="huecos">
+          <legend>Hueco</legend>
+          <label><input type="radio" name="hueco" value="grande" checked>Grande</label>
+          <label><input type="radio" name="hueco" value="izquierda">Izquierda</label>
+          <label><input type="radio" name="hueco" value="derecha">Derecha</label>
+          <label><input type="radio" name="hueco" value="pequeno">Pequeño</label>
+        </fieldset>
+        <div class="elige" role="group" aria-label="Dato del hueco elegido">
+          <button type="button" data-dato="ritmo">Ritmo actual</button>
+          <button type="button" data-dato="medio">Ritmo medio</button>
+          <button type="button" data-dato="distancia">Distancia</button>
+          <button type="button" data-dato="tiempo">Tiempo</button>
+          <button type="button" data-dato="ritmoVuelta">Ritmo de vuelta</button>
+          <button type="button" data-dato="distanciaVuelta">Distancia de vuelta</button>
+          <button type="button" data-dato="tiempoVuelta">Tiempo de vuelta</button>
+          <button type="button" data-dato="cadencia">Cadencia</button>
+          <button type="button" data-dato="pulsoMedio">Pulso medio</button>
+          <button type="button" data-dato="pulsoMaximo">Pulso máximo</button>
+          <button type="button" data-dato="calorias">Calorías</button>
+          <button type="button" data-dato="desnivel">Desnivel subido</button>
+          <button type="button" data-dato="hora">Hora</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="escena" id="carrera" data-escena="carrera">
+      <div class="fijo">
+        <div class="titulo">
+          <p class="app zona">JData Race</p>
+          <h2>Día de carrera</h2>
+          <p>Pon la distancia y tu tiempo objetivo. Verás si vas por delante y en cuánto acabarás.</p>
+        </div>
+        <ul class="datos">
+          <li data-parte="adelanto" data-x="117" data-y="314" data-lado="-1" data-alto="740">Adelanto sobre tu meta</li>
+          <li data-parte="indicador" data-x="240" data-y="347" data-lado="1" data-alto="890">Indicador de meta</li>
+          <li data-parte="final" data-x="301" data-y="264" data-lado="1" data-alto="690">Tiempo final previsto</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- video -->
+
+    <section class="escena lateral final" id="final" data-escena="final">
+      <div class="fijo">
+        <svg class="logo" viewBox="2 2 56 56" role="img" aria-label="Logo de JData">
+          <g id="logo-j" fill="none" stroke-width="6.2">
+            <path pathLength="1" stroke="#ffb020" d="M50.9 4V32.5A20.9 20.9 0 0 1 9.1 32.5"/>
+            <path pathLength="1" stroke="#fff" d="M43.1 4V32.5A13.1 13.1 0 0 1 16.9 32.5"/>
+            <path pathLength="1" stroke="#fff" d="M35.3 4V32.5A5.3 5.3 0 0 1 24.7 32.5"/>
+          </g>
+        </svg>
+        <h2>Ya disponible en Connect&nbsp;IQ&nbsp;Store</h2>
+        <div class="apps">
+          <div><p>Para entrenar, con tres diseños.</p><!-- tienda:screens --></div>
+          <div><p>Para el día de carrera, con tu meta.</p><!-- tienda:race --></div>
+        </div>
+        <p class="pie">Usa tus propias zonas de pulso, en kilómetros o millas, en español e inglés.
+          Hecho por <a href="https://jgracia.es">Jose Gracia</a>, sin relación con Garmin.</p>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
