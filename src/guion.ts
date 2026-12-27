@@ -1,10 +1,10 @@
-// Guion del scroll. La posición t va de escena en escena: 0 inicio, 1 Arco, 2 Marea, 3 Calles, 4 datos, 5 Race, 6 final.
+// Guion del scroll. La posición t va de escena en escena: 0 inicio, 1 Arco, 2 Race, 3 Marea, 4 Calles, 5 datos, 6 final.
 // De n a n + 0,6 la escena n está fija en pantalla; de n + 0,6 a n + 1 se pasa a la siguiente.
 import {Color} from 'three';
 import {ZONAS, type Diseno} from './pantallas';
 import type {Pose} from './reloj';
 
-export const ESCENAS = ['inicio', 'arco', 'marea', 'calles', 'datos', 'carrera', 'final'];
+export const ESCENAS = ['inicio', 'arco', 'carrera', 'marea', 'calles', 'datos', 'final'];
 export const FIJA = 0.6;
 type Claves = [t: number, valor: number][];
 
@@ -30,17 +30,17 @@ export function curva(t: number, k: Claves) {
 }
 
 // Cada cambio de pantalla es una vuelta entera, y la pantalla cambia cuando el reloj está de espaldas.
-const GIRO_Y: Claves = [[0, -30], [.6, -22], [1, -13], [1.6, 11], [2, 346], [2.6, 371], [3, 706], [3.6, 730], [4, 1064], [4.6, 1072], [5, 1426], [5.6, 1450], [6, 1638], [6.6, 1646]];
-const GIRO_X: Claves = [[0, 7], [1, -4], [1.6, 3], [2, -3], [2.6, 4], [3, -3], [3.6, 4], [4, -5], [4.6, -3], [5, -3], [5.6, 4], [6, 2]];
-const GIRO_Z: Claves = [[0, 8], [1, 2], [2, 0], [3, 2], [4, -3], [5, 2], [6, 0]];
-const LEJOS: Claves = [[0, 21.5], [1, 25.5], [1.6, 25.5], [1.8, 23], [2, 25.5], [2.6, 25.5], [2.8, 23], [3, 25.5], [3.6, 25.5], [4, 20], [4.6, 20], [5, 25.5], [5.6, 25.5], [6, 20.5]];
-const LADO: Claves = [[0, 2.25], [.6, 1.8], [1, 0], [3.6, 0], [4, 1.95], [4.6, 1.95], [5, 0], [5.6, 0], [6, 1.75]];
+const GIRO_Y: Claves = [[0, -30], [.6, -22], [1, -13], [1.6, 11], [2, 346], [2.6, 371], [3, 706], [3.6, 730], [4, 1066], [4.6, 1090], [5, 1424], [5.6, 1432], [6, 1638], [6.6, 1646]];
+const GIRO_X: Claves = [[0, 7], [1, -4], [1.6, 3], [2, -3], [2.6, 4], [3, -3], [3.6, 4], [4, -3], [4.6, 4], [5, -5], [5.6, -3], [6, 2]];
+const GIRO_Z: Claves = [[0, 8], [1, 2], [2, 0], [3, 2], [4, 1], [5, -3], [6, 0]];
+const LEJOS: Claves = [[0, 21.5], [1, 25.5], [1.6, 25.5], [1.8, 23], [2, 25.5], [2.6, 25.5], [2.8, 23], [3, 25.5], [3.6, 25.5], [3.8, 23], [4, 25.5], [4.6, 25.5], [5, 20], [5.6, 20], [6, 20.5]];
+const LADO: Claves = [[0, 2.25], [.6, 1.8], [1, 0], [4.6, 0], [5, 1.95], [5.6, 1.95], [6, 1.75]];
 // En el móvil el reloj va centrado y arriba: distancia y altura (parte del alto de la ventana)
-const LEJOS_MOVIL: Claves = [[0, 22.5], [1, 25], [3.6, 25], [4, 30], [4.6, 30], [5, 25], [5.6, 25], [6, 27]];
-const ALTO_MOVIL: Claves = [[0, .08], [1, .1], [3.6, .1], [4, .235], [4.6, .235], [5, .1], [5.6, .1], [6, .2]];
-const PULSO: Claves = [[0, .30], [.6, .32], [1, .36], [1.6, .57], [2, .54], [2.6, .73], [3, .66], [3.6, .78], [4, .70], [4.6, .70], [5, .84], [5.6, .93], [5.75, .93], [6, .70]];
-const ADELANTO: Claves = [[5.05, -12], [5.45, 24]];
-const DISENOS: Diseno[] = ['arco', 'marea', 'calles', 'arco', 'carrera'];
+const LEJOS_MOVIL: Claves = [[0, 22.5], [1, 25], [4.6, 25], [5, 30], [5.6, 30], [6, 27]];
+const ALTO_MOVIL: Claves = [[0, .08], [1, .1], [4.6, .1], [5, .235], [5.6, .235], [6, .2]];
+const PULSO: Claves = [[0, .30], [.6, .32], [1, .36], [1.6, .57], [2, .84], [2.6, .93], [3, .54], [3.6, .73], [4, .66], [4.6, .78], [5, .70], [6, .70]];
+const ADELANTO: Claves = [[2.05, -12], [2.45, 24]];
+const DISENOS: Diseno[] = ['arco', 'carrera', 'marea', 'calles', 'arco'];
 
 export const pulso = (t: number) => curva(t, PULSO);
 export const adelanto = (t: number) => curva(t, ADELANTO);

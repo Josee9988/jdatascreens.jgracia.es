@@ -156,7 +156,7 @@ async function arranca() {
     t += (meta - t) * (1 - Math.exp(-dt * 8));
 
     const entra = 1 - (1 - Math.min(1, (ahora - empieza) / 1500)) ** 4;
-    const p = pulso(t) + .006 * Math.sin(ahora / 900), tipo = diseno(t), enDatos = t > 3.7 && t < 4.75;
+    const p = pulso(t) + .006 * Math.sin(ahora / 900), tipo = diseno(t), enDatos = t > 4.7 && t < 5.75;
     repasa(ahora, enDatos);
 
     const señal = compacto ? focoMovil(t) : {foco: null, fuerza: 0};
