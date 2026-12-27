@@ -13,6 +13,11 @@
   <link rel="alternate" hreflang="en" href="%WEB%/en/">
   <link rel="alternate" hreflang="x-default" href="%WEB%/">
   <script data-solo="es">try { if (localStorage.getItem('idioma') === 'en') location.replace('/en/' + location.search + location.hash); } catch {}</script>
+  <script>{ // con fotos desde el principio si se han pedido (/?sin3d), si se eligieron o si el sistema pide menos movimiento
+    let v;
+    try { v = localStorage.getItem('vista'); } catch {}
+    if (/[?&]sin3d\b/.test(location.search) || v === 'fotos' || !v && matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('fija');
+  }</script>
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="%WEB%/">
@@ -32,9 +37,8 @@
   <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <script type="application/ld+json">%DATOS_ESTRUCTURADOS%</script>
-  <link rel="preload" href="/fuentes/SairaExtraCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fuentes/SairaExtraCondensed-Medium.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/modelo/reloj.glb" as="fetch" crossorigin>
+  <link rel="preload" href="/fuentes/JDataCondensed-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fuentes/JDataCondensed-Medium.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/src/estilo.css">
   <noscript><style>.foto { display: block !important } .espera, .huecos, .elige { display: none !important }</style></noscript>
 </head>
@@ -311,7 +315,7 @@
   </main>
   <footer class="pie">
     <p>Hecho por <a href="https://jgracia.es" rel="author">Jose Gracia</a>. Proyecto independiente, sin relación con Garmin.</p>
-    <p>Letra Saira Extra Condensed, con <a href="/fuentes/OFL.txt">licencia OFL</a>.</p>
+    <p>Letra basada en Saira Extra Condensed, con <a href="/fuentes/OFL.txt">licencia OFL</a>.</p>
   </footer>
   <script type="module" src="/src/main.ts"></script>
 </body>

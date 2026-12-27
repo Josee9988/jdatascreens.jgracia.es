@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "start": "vite",
-    "build": "tsc --noEmit && vite build && du -sh docs",
+    "build": "vite build && du -sh docs",
     "preview": "vite preview"
   },
   "author": {

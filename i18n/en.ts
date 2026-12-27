@@ -151,7 +151,7 @@ export const TEXTOS: Record<string, string> = {
     'Four watches side by side: Arc, Race, Tide and Lanes. Above the second one, JData Race, it says Race Day',
   'Hecho por': 'Made by',
   '. Proyecto independiente, sin relación con Garmin.': '. An independent project, not affiliated with Garmin.',
-  'Letra Saira Extra Condensed, con': 'Typeface: Saira Extra Condensed, under the',
+  'Letra basada en Saira Extra Condensed, con': 'Typeface based on Saira Extra Condensed, under the',
   'licencia OFL': 'OFL licence',
 
   // Datos estructurados (vite.config.ts)

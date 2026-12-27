@@ -1,3 +1,6 @@
+import {execFile} from 'node:child_process';
+import {existsSync} from 'node:fs';
+import {promisify} from 'node:util';
 import {defineConfig, type Plugin} from 'vite';
 import {TEXTOS} from './i18n/en.ts';
 import {traduce} from './i18n/traduce.ts';
@@ -25,6 +28,30 @@ function datosEstructurados(ingles = false) {
   });
 }
 
+/** Añade a cada foto su versión AVIF, que pesa un tercio menos. El WebP queda para los navegadores que no lo leen. */
+const conAvif = (html: string) => html.replace(/<picture[\s\S]*?<\/picture>|<img [^>]*srcset="[^>]*>/g, (foto) => {
+  const avif = (s: string) => s.replace(/(\/fotos\/[\w/-]+)\.webp/g, (_, ruta) => {
+    if (!existsSync(`public${ruta}.avif`)) throw new Error(`Falta public${ruta}.avif: ejecuta modelo/imagenes.py`);
+    return `${ruta}.avif`;
+  });
+  const img = foto.match(/<img [^>]*>/)![0], atributo = (n: string) => img.match(new RegExp(`\\s${n}="[^"]*"`))?.[0] ?? '';
+  const propia = `<source type="image/avif" srcset="${avif((atributo('srcset') || atributo('src')).split('"')[1])}"${atributo('sizes')}>`;
+  if (!foto.startsWith('<picture')) return `<picture>${propia}${img}</picture>`;
+  const vertical = foto.match(/<source [^>]*>/)![0];
+  return foto.replace(vertical, () => `${avif(vertical).replace('<source', '<source type="image/avif"')}${propia}${vertical}`);
+});
+
+/** Quita comentarios y sangrías, y mete dentro la hoja de estilos y el arranque: la página se ve con una sola petición. */
+function compacta(html: string, css: string, js: string) {
+  const cambia = (s: string, de: RegExp, a: string) => {
+    if (!de.test(s)) throw new Error(`No encuentro ${de} en index.html`);
+    return s.replace(de, () => a);
+  };
+  let s = html.replace(/<!--[\s\S]*?-->/g, '').replace(/^\s*\/\/.*$/gm, '').replace(/\s*\n\s*/g, '\n');
+  s = cambia(s, /<link rel="stylesheet"[^>]*>/, `<style>${css}</style>`);
+  return cambia(s, /<script type="module"[^>]*><\/script>/, `<script type="module">${js}</script>`);
+}
+
 /** Rellena index.html con web.config.ts: enlaces de la tienda y sección del vídeo. La versión en inglés sale de la misma página, con i18n/en.ts. */
 function configuracion(): Plugin {
   const enlace = (nombre: string, url: string | null) => url
@@ -42,6 +69,7 @@ function configuracion(): Plugin {
   };
   /** Textos que solo aparecen a veces o que van en los datos estructurados. */
   const FUERA_DE_LA_PAGINA = new Set(Object.keys(TEXTOS).filter((t) => /^(Campo de datos|Relojes Garmin compatibles|Vídeo de|Enlace pendiente)/.test(t)));
+  let tipos: Promise<unknown> | undefined;
   return {
     name: 'configuracion',
     buildStart() {
@@ -49,21 +77,35 @@ function configuracion(): Plugin {
         !web.tienda.screens && 'enlace de JData Screens', !web.tienda.race && 'enlace de JData Race', !web.video && 'vídeo final',
       ].filter(Boolean);
       if (faltan.length) this.warn(`PENDIENTE en web.config.ts: ${faltan.join(', ')}`);
+      // Los tipos se comprueban a la vez que se construye; si fallan, docs/ no se toca
+      if (!this.meta.watchMode) {
+        tipos = promisify(execFile)('node_modules/.bin/tsc', ['--noEmit']);
+        tipos.catch(() => {});
+      }
     },
-    transformIndexHtml(html, {originalUrl}) {
+    transformIndexHtml(html, {originalUrl, server}) {
       const es = html
       .replace('<!-- tienda:screens -->', () => enlace('JData Screens', web.tienda.screens))
       .replace('<!-- tienda:race -->', () => enlace('JData Race', web.tienda.race))
       .replace('<!-- video -->', () => video || '')
       .replace('%DATOS_ESTRUCTURADOS%', () => datosEstructurados())
       .replaceAll('%WEB%', web.url);
-      return originalUrl?.startsWith('/en/') ? enIngles(es).html : es; // en local; al construir se hace en generateBundle
+      if (!server) return es; // al construir, el inglés y las fotos AVIF se hacen en generateBundle
+      return conAvif(originalUrl?.startsWith('/en/') ? enIngles(es).html : es);
     },
-    generateBundle: {order: 'post', handler(_, archivos) {
+    generateBundle: {order: 'post', async handler(_, archivos) {
+      await tipos?.catch((e) => this.error(`Tipos:\n${e.stdout || e.message}`));
       const portada = archivos['index.html'];
       if (portada?.type !== 'asset') throw new Error('No encuentro index.html');
       const {html, sobran} = enIngles(String(portada.source));
-      this.emitFile({type: 'asset', fileName: 'en/index.html', source: html});
+      const css = Object.values(archivos).find((a) => a.fileName.endsWith('.css')), js = Object.values(archivos).find((a) => a.type === 'chunk' && a.isEntry);
+      if (css?.type !== 'asset' || js?.type !== 'chunk') throw new Error('No encuentro los estilos o el arranque');
+      const dentro = js.code.replaceAll(/import\((['"`])\.\//g, 'import($1/assets/').trim();
+      if (/\bfrom\s*['"`]|<\/script/.test(dentro)) throw new Error('El arranque no puede compartir archivos con el resto: revisa los import de src/main.ts');
+      portada.source = compacta(conAvif(String(portada.source)), String(css.source).trim(), dentro);
+      this.emitFile({type: 'asset', fileName: 'en/index.html', source: compacta(conAvif(html), String(css.source).trim(), dentro)});
+      delete archivos[css.fileName];
+      delete archivos[js.fileName];
       const deMas = sobran.filter((t) => !FUERA_DE_LA_PAGINA.has(t));
       if (deMas.length) this.warn(`Ya no se usan en i18n/en.ts:\n- ${deMas.join('\n- ')}`);
 
@@ -87,5 +129,5 @@ ${['/', '/en/'].map((ruta) => `  <url>
 
 export default defineConfig({
   plugins: [configuracion()],
-  build: {outDir: 'docs', emptyOutDir: true, target: 'es2022', chunkSizeWarningLimit: 700},
+  build: {outDir: 'docs', emptyOutDir: true, target: 'es2022', chunkSizeWarningLimit: 700, modulePreload: {polyfill: false}},
 });
