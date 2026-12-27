@@ -15,7 +15,7 @@ Mientras un enlace sea `null`, su botón sale desactivado y `npm run build` lo a
 | Comando | Qué hace |
 | --- | --- |
 | `npm start` | Servidor local |
-| `npm run build` | Comprueba los tipos y construye la web en `docs/` |
+| `npm run build` | Comprueba los tipos y construye la web en `docs/`, a la vez. Si algo falla, `docs/` no cambia |
 | `npm run preview` | Enseña la web construida |
 
 `docs/` va en el repositorio: es lo que publica GitHub Pages. No se edita a mano; se cambia el código, se ejecuta `npm run build` y se guarda.
@@ -30,15 +30,16 @@ Mientras un enlace sea `null`, su botón sale desactivado y `npm run build` lo a
 | `src/viva.ts` | Une el scroll, el reloj y los nombres de los datos, y reparte el espacio en cada tamaño de ventana |
 | `src/reloj.ts` | El reloj 3D: materiales, luces y fondo |
 | `src/pantallas.ts` | Las pantallas, dibujadas en un canvas con las medidas de la app |
-| `src/main.ts` | Elige entre la versión 3D y la versión con imágenes |
+| `src/modelo.ts` | Lee el modelo 3D comprimido |
+| `src/main.ts` | El arranque: elige entre el 3D y las fotos (`src/fotos.ts`). Va dentro del HTML, igual que los estilos |
 | `public/` | Lo que se copia tal cual: fuentes, fotos, modelo 3D e iconos |
 | `docs/` | La web construida |
-| `modelo/` | Scripts de Blender que exportan el reloj y hacen las fotos fijas |
+| `modelo/` | Scripts que exportan el reloj, hacen las fotos fijas (AVIF y WebP) y recortan la letra |
 | `pruebas/` | Revisión automática del reparto en muchos tamaños de ventana |
 
 ## Accesibilidad
 
 - El texto es HTML real y cada pantalla lleva una descripción para lectores de pantalla.
-- El botón 3D cambia entre el reloj en movimiento y las fotos, y recuerda la elección. Con «reducir movimiento» o sin WebGL se empieza con las fotos.
+- El botón 3D cambia entre el reloj en movimiento y las fotos, y recuerda la elección. Con «reducir movimiento», sin WebGL o sin tarjeta gráfica se empieza con las fotos.
 
-La letra es Saira Extra Condensed, con [licencia OFL](public/fuentes/OFL.txt). Proyecto independiente, sin relación con Garmin.
+La letra, JData Condensed, es Saira Extra Condensed recortada a los caracteres del español y el inglés, con [licencia OFL](public/fuentes/OFL.txt). Lleva otro nombre porque la licencia reserva «Saira» para la original. Proyecto independiente, sin relación con Garmin.
