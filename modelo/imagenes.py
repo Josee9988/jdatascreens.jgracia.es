@@ -29,15 +29,17 @@ final.paste(g.crop((0, 0, c, 900)).resize((hueco, 900), Image.BICUBIC), (0, 0))
 final.paste(g.crop((c, 0, c + 1600 - hueco, 900)), (hueco, 0))
 final.save(publica / "fotos" / "final.webp", quality=80, method=6)
 
-im = Image.open(fotos / "compartir.png").convert("RGB").resize((2400, 1260), Image.LANCZOS)
-d = ImageDraw.Draw(im)
-logo(d, 112, 150, 2.6)
-d.text((290, 262), "JData", font=letra(120, "Bold"), fill="#fff", anchor="ls")
-d.text((126, 640), "Tu carrera,", font=letra(250, "Bold"), fill="#fff", anchor="ls")
-d.text((126, 868), "de un vistazo.", font=letra(250, "Bold"), fill="#3ddc84", anchor="ls")
-d.text((132, 1010), "Pantallas de carrera para", font=letra(84, "Medium"), fill="#cfd4da", anchor="ls")
-d.text((132, 1108), "relojes Garmin", font=letra(84, "Medium"), fill="#cfd4da", anchor="ls")
-im.resize((1200, 630), Image.LANCZOS).save(publica / "fotos" / "compartir.jpg", quality=88, optimize=True)
+for sufijo, lineas in (("", ("Tu carrera,", "de un vistazo.", "Pantallas de carrera para", "relojes Garmin")),
+                       ("-en", ("Your run,", "at a glance.", "Running data screens", "for Garmin watches"))):
+    im = Image.open(fotos / "compartir.png").convert("RGB").resize((2400, 1260), Image.LANCZOS)
+    d = ImageDraw.Draw(im)
+    logo(d, 112, 150, 2.6)
+    d.text((290, 262), "JData", font=letra(120, "Bold"), fill="#fff", anchor="ls")
+    d.text((126, 640), lineas[0], font=letra(250, "Bold"), fill="#fff", anchor="ls")
+    d.text((126, 868), lineas[1], font=letra(250, "Bold"), fill="#3ddc84", anchor="ls")
+    d.text((132, 1010), lineas[2], font=letra(84, "Medium"), fill="#cfd4da", anchor="ls")
+    d.text((132, 1108), lineas[3], font=letra(84, "Medium"), fill="#cfd4da", anchor="ls")
+    im.resize((1200, 630), Image.LANCZOS).save(publica / "fotos" / f"compartir{sufijo}.jpg", quality=88, optimize=True)
 
 for nombre, n in (("apple-touch-icon", 180), ("favicon-96", 96)):
     g = Image.new("RGB", (960, 960), "#000")

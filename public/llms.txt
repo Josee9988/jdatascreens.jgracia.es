@@ -1,6 +1,6 @@
 # JData
 
-> JData Screens and JData Race: two full-screen running data fields for Garmin watches that can install Connect IQ apps, by Jose Gracia (https://jgracia.es). The website is in Spanish; the data fields are in Spanish and English.
+> JData Screens and JData Race: two full-screen running data fields for Garmin watches, by Jose Gracia (https://jgracia.es). The website and the data fields are in Spanish and English.
 
 ## JData Screens (everyday runs)
 - Shows current pace, average pace, distance, time, heart rate and heart rate zone at the same time.
@@ -12,8 +12,11 @@
 - The runner sets the race distance and the goal time. It compares with an even pace and does not read PacePro plans.
 
 ## Common
+- Works on Forerunner 165, 255, 265, 570, 955, 965 and 970, fēnix 7, 8 and 9, Venu 2, 3 and 4, vívoactive 5 and 6, and other Garmin watches, but not on every watch that runs Connect IQ apps. The store page lists the compatible ones.
+- Set up on the watch before starting the activity: open Run, hold UP, open the activity settings, then Connect IQ Fields.
 - Uses the runner's own running heart rate zones. Kilometres or miles, following the watch settings.
 - Not affiliated with Garmin.
 
-## Page
-- [JData](https://jdatascreens.jgracia.es/)
+## Pages
+- [JData in English](https://jdatascreens.jgracia.es/en/)
+- [JData in Spanish](https://jdatascreens.jgracia.es/)
