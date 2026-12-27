@@ -2,7 +2,6 @@
 import {Color} from 'three';
 import {eligeDatos, huecos, reloj, repasa, valores} from './datos';
 import {adelanto, diseno, ESCENAS, FIJA, luz, ola, pose, pulso, suave, type Encaje} from './guion';
-import {ingles} from './idioma';
 import {anguloZona, creaPantalla, HUECOS_DE_FABRICA, type Estado, type Parte} from './pantallas';
 import {creaReloj, type Reloj} from './reloj';
 
@@ -156,7 +155,7 @@ export async function arranca(fija: () => void) {
   compactoMQ.addEventListener('change', remide);
 
   let t = posicion(), antes = performance.now(), empieza = antes, anterior = '', ultimo = 0, dibujada = 0, vida = 0;
-  let enMarcha = true, pausa = false, ultimoTono = '';
+  let enMarcha = true, ultimoTono = '';
   let ratonX = 0, ratonY = 0, sx = 0, sy = 0;
   if (!tactil) addEventListener('pointermove', (e) => {
     ratonX = e.clientX / innerWidth - .5;
@@ -164,12 +163,6 @@ export async function arranca(fija: () => void) {
   }, {passive: true});
   const zona = new Color();
 
-  const boton = $<HTMLButtonElement>('#pausa');
-  boton.addEventListener('click', () => {
-    pausa = !pausa;
-    boton.setAttribute('aria-label', (ingles ? ['Pause motion', 'Resume motion'] : ['Parar el movimiento', 'Reanudar el movimiento'])[Number(pausa)]);
-    boton.classList.toggle('parado', pausa);
-  });
   eligeDatos(() => dibujada = 0);
 
   function cuadro(ahora: number) {
@@ -181,11 +174,11 @@ export async function arranca(fija: () => void) {
     const dt = Math.max(0, Math.min(.1, (ahora - antes) / 1000)); // el primer fotograma puede llevar una hora anterior al arranque
     antes = ahora;
     t += (meta - t) * (1 - Math.exp(-dt * 8));
-    if (!pausa) vida += dt;
+    vida += dt;
 
     const entra = 1 - (1 - Math.max(0, Math.min(1, (ahora - empieza) / 1500))) ** 4;
     const p = pulso(t) + .006 * Math.sin(vida * 1.1), sube = ola(t), cambia = sube > 0 && sube < 1, tipo = cambia ? 'marea' : diseno(t), enDatos = t > 4.8 && t < 5.75;
-    if (enDatos && !pausa) repasa(ahora);
+    if (enDatos) repasa(ahora);
 
     const señal = m.compacto ? focoMovil(t) : {foco: null, fuerza: 0};
     const seg = vida + t * 45;
@@ -203,8 +196,8 @@ export async function arranca(fija: () => void) {
     }
 
     const lugar = pose(t, m.encajes, m.cmAncho, m.cerca);
-    sx += ((pausa ? 0 : ratonX) - sx) * (1 - Math.exp(-dt * 4));
-    sy += ((pausa ? 0 : ratonY) - sy) * (1 - Math.exp(-dt * 4));
+    sx += (ratonX - sx) * (1 - Math.exp(-dt * 4));
+    sy += (ratonY - sy) * (1 - Math.exp(-dt * 4));
     lugar.giro[1] += sx * .16 + .035 * Math.sin(vida * .43) - 2.6 * (1 - entra);
     lugar.giro[0] += sy * .1 + .02 * Math.sin(vida * .32);
     lugar.dist += 9 * (1 - entra);

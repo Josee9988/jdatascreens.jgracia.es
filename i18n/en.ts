@@ -16,7 +16,6 @@ export const TEXTOS: Record<string, string> = {
   'Saltar al contenido': 'Skip to content',
   'JData, ir al inicio': 'JData, back to the top',
   'Idioma': 'Language',
-  'Parar el movimiento': 'Pause motion',
   'Conseguir': 'Get it',
 
   // Inicio
@@ -164,7 +163,7 @@ export const TEXTOS: Record<string, string> = {
 };
 
 /** Se escriben igual en los dos idiomas. */
-export const IGUALES = new Set(['JData', 'JData Screens', 'JData Race', 'Race', 'RACE DAY', 'UP', 'START', 'Connect IQ Fields', 'Jose Gracia', 'ES', 'EN', 'ES, español', 'EN, English', '.']);
+export const IGUALES = new Set(['3D', 'JData', 'JData Screens', 'JData Race', 'Race', 'RACE DAY', 'UP', 'START', 'Connect IQ Fields', 'Jose Gracia', 'ES', 'EN', 'ES, español', 'EN, English', '.']);
 
 /** Archivos con otra versión en inglés. */
 export const ARCHIVOS: Record<string, string> = {

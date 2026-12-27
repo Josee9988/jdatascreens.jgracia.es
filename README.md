@@ -39,6 +39,6 @@ Mientras un enlace sea `null`, su botón sale desactivado y `npm run build` lo a
 ## Accesibilidad
 
 - El texto es HTML real y cada pantalla lleva una descripción para lectores de pantalla.
-- Un botón para el movimiento. Con «reducir movimiento» o sin WebGL se ve una versión con imágenes.
+- El botón 3D cambia entre el reloj en movimiento y las fotos, y recuerda la elección. Con «reducir movimiento» o sin WebGL se empieza con las fotos.
 
 La letra es Saira Extra Condensed, con [licencia OFL](public/fuentes/OFL.txt). Proyecto independiente, sin relación con Garmin.

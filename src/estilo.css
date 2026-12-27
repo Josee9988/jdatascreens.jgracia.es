@@ -63,13 +63,12 @@ main:focus { outline: none; }
 .idiomas a { display: grid; place-items: center; min-width: 34px; min-height: 44px; color: #b4bbc5; text-decoration: none; }
 .idiomas a:hover { color: #fff; }
 .idiomas a[aria-current] { color: #fff; font-weight: 700; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
-.ir, #pausa { display: grid; place-items: center; min-height: 44px; border: 0; border-radius: 9px; color: #04070d; }
+.ir, #ver3d { display: grid; place-items: center; min-height: 44px; border: 0; border-radius: 9px; color: #04070d; }
 .ir { padding: 0 18px 2px; background: var(--zona); font-weight: 700; text-decoration: none; }
-#pausa { width: 44px; background: #1b2027; color: #fff; cursor: pointer; display: none; }
-.viva #pausa { display: grid; }
-#pausa svg { width: 22px; fill: currentColor; }
-#pausa .iplay, #pausa.parado .ii { display: none; }
-#pausa.parado .iplay { display: block; }
+#ver3d { position: relative; width: 44px; padding: 0 0 2px; background: #1b2027; color: #fff; font-weight: 700; cursor: pointer; }
+#ver3d[hidden] { display: none; }
+#ver3d[aria-pressed=false] { color: #a4acb7; }
+#ver3d[aria-pressed=false]::after { content: ""; position: absolute; left: 9px; right: 9px; top: 50%; height: 2.5px; border-radius: 2px; background: currentColor; rotate: -28deg; }
 
 main { position: relative; z-index: 2; }
 .escena { height: 260vh; }
@@ -241,5 +240,6 @@ h1 span, .lateral h2 span { display: block; }
   * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
 @media (forced-colors: active) {
+  #ver3d[aria-pressed=false] { text-decoration: line-through; }
   .elige button[aria-pressed=true], .huecos label:has(:checked) { outline: 2px solid; }
 }
