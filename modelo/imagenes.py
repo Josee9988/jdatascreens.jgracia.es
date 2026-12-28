@@ -30,7 +30,7 @@ def convierte(fotos, destino, lineas):
         if f.stem not in ("compartir", "final", "final-movil", "fila"):
             guarda(Image.open(f).convert("RGB"), destino / f.stem)
 
-    # Escena final: la foto de Race con el reloj a la derecha. El fondo de la izquierda se estira para hacer sitio al texto.
+    # Escena final: la foto de Carrera con el reloj a la derecha. El fondo de la izquierda se estira para hacer sitio al texto.
     f = Image.open(fotos / "carrera.png").convert("RGB")
     corte, hueco, k = 400, 640, 1.12
     g = f.resize((round(1600 * k), round(900 * k)), Image.LANCZOS).crop((0, 54, round(1600 * k), 954))

@@ -8,13 +8,13 @@ import {web} from './web.config.ts';
 
 const TIENDA = 'Connect IQ Store';
 
-/** Datos estructurados: la web, su autor y las dos apps. Sin precio ni valoraciones hasta que existan. */
+/** Datos estructurados: la web, su autor y la app. Sin precio ni valoraciones hasta que existan. */
 function datosEstructurados(ingles = false) {
   const t = (s: string) => ingles ? TEXTOS[s] : s, pagina = `${web.url}/${ingles ? 'en/' : ''}`;
   const autor = {'@id': 'https://jgracia.es/#person'};
   const app = (id: string, name: string, description: string, url: string | null) => ({
     '@type': 'SoftwareApplication', '@id': `${web.url}/#${id}`, name, description: t(description), url: pagina, inLanguage: ['es', 'en'],
-    applicationCategory: 'SportsApplication', operatingSystem: 'Connect IQ', availableOnDevice: t('Relojes Garmin compatibles con las apps'),
+    applicationCategory: 'SportsApplication', operatingSystem: 'Connect IQ', availableOnDevice: t('Relojes Garmin compatibles con la app'),
     image: `${web.url}/fotos/compartir.jpg`, author: autor, ...(url && {installUrl: url}),
   });
   return JSON.stringify({
@@ -22,8 +22,7 @@ function datosEstructurados(ingles = false) {
     '@graph': [
       {'@type': 'Person', ...autor, name: 'Jose Gracia Berenguer', url: 'https://jgracia.es/'},
       {'@type': 'WebSite', '@id': `${web.url}/#web`, url: `${web.url}/`, name: 'JData', inLanguage: ['es', 'en'], publisher: autor},
-      app('screens', 'JData Screens', 'Campo de datos para entrenar con ritmo, distancia, tiempo y pulso con su zona. Tres diseños y cuatro huecos configurables.', web.tienda.screens),
-      app('race', 'JData Race', 'Campo de datos para el día de carrera: adelanto sobre la meta, indicador y tiempo final previsto.', web.tienda.race),
+      app('screens', 'JData Screens', 'Campo de datos para correr con ritmo, distancia, tiempo y pulso con su zona. Cuatro diseños: tres con huecos configurables y uno para el día de carrera, con el adelanto sobre la meta y el tiempo final previsto.', web.tienda),
     ],
   });
 }
@@ -52,7 +51,7 @@ function compacta(html: string, css: string, js: string) {
   return cambia(s, /<script type="module"[^>]*><\/script>/, `<script type="module">${js}</script>`);
 }
 
-/** Rellena index.html con web.config.ts: enlaces de la tienda y sección del vídeo. La versión en inglés sale de la misma página, con i18n/en.ts. */
+/** Rellena index.html con web.config.ts: enlace de la tienda y sección del vídeo. La versión en inglés sale de la misma página, con i18n/en.ts. */
 function configuracion(): Plugin {
   const enlace = (nombre: string, url: string | null) => url
     ? `<a class="boton" href="${url}">${nombre} en ${TIENDA}</a>`
@@ -74,7 +73,7 @@ function configuracion(): Plugin {
     name: 'configuracion',
     buildStart() {
       const faltan = [
-        !web.tienda.screens && 'enlace de JData Screens', !web.tienda.race && 'enlace de JData Race', !web.video && 'vídeo final',
+        !web.tienda && 'enlace de la tienda', !web.video && 'vídeo final',
       ].filter(Boolean);
       if (faltan.length) this.warn(`PENDIENTE en web.config.ts: ${faltan.join(', ')}`);
       // Los tipos se comprueban a la vez que se construye; si fallan, docs/ no se toca
@@ -85,8 +84,7 @@ function configuracion(): Plugin {
     },
     transformIndexHtml(html, {originalUrl, server}) {
       const es = html
-      .replace('<!-- tienda:screens -->', () => enlace('JData Screens', web.tienda.screens))
-      .replace('<!-- tienda:race -->', () => enlace('JData Race', web.tienda.race))
+      .replace('<!-- tienda -->', () => enlace('JData Screens', web.tienda))
       .replace('<!-- video -->', () => video || '')
       .replace('%DATOS_ESTRUCTURADOS%', () => datosEstructurados())
       .replaceAll('%WEB%', web.url);

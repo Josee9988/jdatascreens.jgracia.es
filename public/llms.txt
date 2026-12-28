@@ -1,17 +1,18 @@
 # JData
 
-> JData Screens and JData Race: two full-screen running data fields for Garmin watches, by Jose Gracia (https://jgracia.es). The website and the data fields are in Spanish and English.
+> JData Screens: a full-screen running data field for Garmin watches with four designs, by Jose Gracia (https://jgracia.es). The website and the data field are in Spanish and English.
 
-## JData Screens (everyday runs)
-- Shows current pace, average pace, distance, time, heart rate and heart rate zone at the same time.
-- Three designs: Arco (Arc: zones on an arc), Marea (Tide: zones rise along both edges) and Calles (Lanes: one track lane per zone).
+## Training designs: Arco (Arc), Marea (Tide) and Calles (Lanes)
+- Show current pace, average pace, distance, time, heart rate and heart rate zone at the same time.
+- Arc: zones on an arc. Tide: zones rise along both edges. Lanes: one track lane per zone.
 - Four configurable slots and 13 fields: pace, average pace, distance, time, lap pace, lap distance, lap time, cadence, average heart rate, maximum heart rate, calories, total ascent and time of day. Heart rate is always visible.
 
-## JData Race (race day)
+## Race design: Carrera (Race day)
 - Adds time ahead of the goal, a gauge for it and the expected finish time.
-- The runner sets the race distance and the goal time. It compares with an even pace and does not read PacePro plans.
+- The runner sets the race distance and the goal time instead of the four slots. It compares with an even pace and does not read PacePro plans.
 
 ## Common
+- The design is chosen in the settings before starting the activity and is the same on every data screen that uses the field.
 - Works on Forerunner 165, 255, 265, 570, 955, 965 and 970, fēnix 7, 8 and 9, Venu 2, 3 and 4, vívoactive 5 and 6, and other Garmin watches, but not on every watch that runs Connect IQ apps. The store page lists the compatible ones.
 - Set up on the watch before starting the activity: open Run, hold UP, open the activity settings, then Connect IQ Fields.
 - Uses the runner's own running heart rate zones. Kilometres or miles, following the watch settings.

@@ -1,4 +1,4 @@
-// Guion del scroll. La posición t va de escena en escena: 0 inicio, 1 Arco, 2 Race, 3 Marea, 4 Calles, 5 datos, 6 final.
+// Guion del scroll. La posición t va de escena en escena: 0 inicio, 1 Arco, 2 Carrera, 3 Marea, 4 Calles, 5 datos, 6 final.
 // De n a n + 0,6 la escena n está fija en pantalla; de n + 0,6 a n + 1 se pasa a la siguiente.
 import {Color} from 'three';
 import {ZONAS, type Diseno} from './pantallas';
@@ -30,7 +30,7 @@ export function curva(t: number, k: Claves) {
 }
 
 // En cada escena el reloj gira un poco; los cambios de pantalla los pone `cambio`.
-// Solo el último es una vuelta entera: se para un poco en el dorso grabado y acaba de frente, con Race.
+// Solo el último es una vuelta entera: se para un poco en el dorso grabado y acaba de frente, con Carrera.
 const GIRO_Y: Claves = [[0, -30], [.6, -22], [1, -13], [1.6, 11], [2, -14], [2.6, 11], [3, -14], [3.6, 10], [4, -14], [4.6, 10], [5, -16], [5.6, -8], [5.76, 197], [5.87, 210], [6, 348], [6.6, 368]];
 const GIRO_X: Claves = [[0, 7], [1, -4], [1.6, 3], [2, -3], [2.6, 4], [3, -3], [3.6, 4], [4, -3], [4.6, 4], [5, -5], [5.6, -3], [6, 2]];
 const GIRO_Z: Claves = [[0, 8], [1, 2], [2, 0], [3, 2], [4, 1], [5, -3], [6, 0]];

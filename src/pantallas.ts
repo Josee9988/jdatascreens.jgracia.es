@@ -31,7 +31,7 @@ export interface Estado {
   pulso: number;
   valores: Record<Dato, string>;
   huecos: Record<Hueco, Dato>;
-  /** Solo JData Race: segundos por delante de la meta y tiempo final. */
+  /** Solo Carrera: segundos por delante de la meta y tiempo final. */
   adelanto: number;
   final: string;
   /** Pantalla que entra por encima, con una ola que sube: `q` de 0 a 1. */
