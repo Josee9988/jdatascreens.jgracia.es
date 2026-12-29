@@ -9,9 +9,8 @@ export const web = {
   tienda: null as string | null,
 
   /**
-   * Vídeo final. PENDIENTE: termina diciendo «Ya disponible», así que se pone a la vez que el enlace de la tienda.
-   * Copia el .mp4 y su imagen de portada en `public/video/` y pon aquí sus rutas, por ejemplo '/video/jdata.mp4'.
-   * Mientras sea `null`, la página no enseña la sección del vídeo.
+   * Vídeo de presentación y su imagen de portada, en `public/video/`. Si es `null`, la página no enseña la sección.
+   * PENDIENTE: termina con «Muy pronto». Cuando la app esté en la tienda, cámbialo por el que dice «Ya disponible».
    */
-  video: null as {src: string; portada: string} | null,
+  video: {src: '/video/jdata-pronto.mp4', portada: '/video/portada.webp'} as {src: string; portada: string} | null,
 };

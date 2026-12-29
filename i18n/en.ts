@@ -89,7 +89,7 @@ export const TEXTOS: Record<string, string> = {
   'Pantalla Arco con los datos elegidos': 'Arc screen with the selected data',
 
   // Vídeo y final
-  'Vídeo de presentación': 'Launch video',
+  'Vídeo de presentación': 'Launch video, in Spanish',
   'Reloj de frente con la pantalla Carrera: ritmo 4:12, adelanto de 24 segundos y tiempo final previsto de 1:29:19':
     'Watch facing forward with the Race day screen: pace 4:12, 24 seconds ahead and an expected finish time of 1:29:19',
   'Logo de JData': 'JData logo',
