@@ -109,7 +109,7 @@ h1 span, .lateral h2 span { display: block; }
 .apps { display: flex; flex-wrap: wrap; gap: 18px 40px; margin-top: 1.1em; }
 .apps > div { display: flex; flex-direction: column; justify-content: space-between; gap: .5em; color: var(--suave); }
 .boton { display: block; padding: .5em .9em .58em; border-radius: 10px; background: #ffb020; color: #0a0700; font-weight: 700; text-align: center; text-decoration: none; }
-.boton.pendiente { cursor: not-allowed; }
+.boton.pendiente { background: #262d37; color: #cfd4da; cursor: not-allowed; }
 .video { position: relative; padding: 12vh var(--margen); background: var(--fondo); }
 .video video { display: block; width: 100%; height: auto; max-width: 1400px; margin: auto; border-radius: 14px; }
 

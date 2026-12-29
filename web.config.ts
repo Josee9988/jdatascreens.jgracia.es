@@ -1,6 +1,6 @@
 /**
  * Lo único que hay que tocar antes de publicar.
- * Mientras el enlace sea `null` está PENDIENTE: el botón sale desactivado y `npm run build` avisa.
+ * Mientras el enlace sea `null` está PENDIENTE: la página dice «Muy pronto», el botón sale desactivado y `npm run build` avisa.
  */
 export const web = {
   url: 'https://jdatascreens.jgracia.es',

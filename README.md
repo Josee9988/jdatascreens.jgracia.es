@@ -8,7 +8,7 @@ Hecha con [Vite](https://vite.dev), [Three.js](https://threejs.org) y TypeScript
 ## Antes de publicar
 
 Todo lo pendiente está en [`web.config.ts`](web.config.ts): el enlace de Connect IQ Store y el vídeo final.
-Mientras el enlace sea `null`, el botón sale desactivado y `npm run build` lo avisa.
+Mientras el enlace sea `null`, la página dice «Muy pronto», el botón sale desactivado y `npm run build` lo avisa.
 
 ## Comandos
 

@@ -55,7 +55,7 @@ function compacta(html: string, css: string, js: string) {
 function configuracion(): Plugin {
   const enlace = (nombre: string, url: string | null) => url
     ? `<a class="boton" href="${url}">${nombre} en ${TIENDA}</a>`
-    : `<a class="boton pendiente" role="link" aria-disabled="true" title="Enlace pendiente">${nombre} en ${TIENDA}</a>`;
+    : `<a class="boton pendiente" role="link" aria-disabled="true" title="Aún no está disponible">${nombre} en ${TIENDA}</a>`;
   const video = web.video && `
     <section class="video" aria-label="Vídeo de presentación">
       <video controls playsinline preload="none" poster="${web.video.portada}" width="1920" height="1080">
@@ -67,7 +67,7 @@ function configuracion(): Plugin {
     return traduce(html.replace(datosEstructurados(), () => datosEstructurados(true)), web.url);
   };
   /** Textos que solo aparecen a veces o que van en los datos estructurados. */
-  const FUERA_DE_LA_PAGINA = new Set(Object.keys(TEXTOS).filter((t) => /^(Campo de datos|Relojes Garmin compatibles|Vídeo de|Enlace pendiente)/.test(t)));
+  const FUERA_DE_LA_PAGINA = new Set(Object.keys(TEXTOS).filter((t) => /^(Campo de datos|Relojes Garmin compatibles|Vídeo de|Aún no está|Ya disponible|Muy pronto)/.test(t)));
   let tipos: Promise<unknown> | undefined;
   return {
     name: 'configuracion',
@@ -84,6 +84,7 @@ function configuracion(): Plugin {
     },
     transformIndexHtml(html, {originalUrl, server}) {
       const es = html
+      .replace('<!-- titular -->', () => `${web.tienda ? 'Ya disponible' : 'Muy pronto'} en Connect&nbsp;IQ&nbsp;Store`)
       .replace('<!-- tienda -->', () => enlace('JData Screens', web.tienda))
       .replace('<!-- video -->', () => video || '')
       .replace('%DATOS_ESTRUCTURADOS%', () => datosEstructurados())

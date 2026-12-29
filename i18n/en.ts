@@ -94,10 +94,11 @@ export const TEXTOS: Record<string, string> = {
     'Watch facing forward with the Race day screen: pace 4:12, 24 seconds ahead and an expected finish time of 1:29:19',
   'Logo de JData': 'JData logo',
   'Ya disponible en Connect IQ Store': 'Now available on Connect&nbsp;IQ&nbsp;Store',
+  'Muy pronto en Connect IQ Store': 'Coming soon to Connect&nbsp;IQ&nbsp;Store',
   'Cuatro diseños: tres para entrenar y uno para el día de carrera.':
     'Four designs: three for training and one for race day.',
   'JData Screens en Connect IQ Store': 'JData Screens on Connect IQ Store',
-  'Enlace pendiente': 'Link coming soon',
+  'Aún no está disponible': 'Not available yet',
 
   // Guía
   'Configúralo antes de pulsar START': 'Set it up before you press START',
@@ -145,8 +146,8 @@ export const TEXTOS: Record<string, string> = {
   '¿Qué zonas de pulso usa?': 'Which heart rate zones does it use?',
   'Las tuyas: las zonas de carrera que ya tienes en el reloj.': 'Yours: the running zones already set on your watch.',
   '¿Cómo calcula Carrera el adelanto?': 'How does Race day work out if I’m ahead?',
-  'Te compara con un ritmo constante hacia tu objetivo. No lee los planes de PacePro, porque Garmin no los comparte con las apps.':
-    'It compares you with an even pace to your goal. It doesn’t read PacePro plans, because Garmin doesn’t share them with apps.',
+  'Te compara con un ritmo constante hacia tu objetivo. No lee los planes de PacePro, porque Garmin no los comparte con las apps. Cuenta el tiempo del cronómetro: si compites, quita la pausa automática.':
+    'It compares you with an even pace to your goal. It doesn’t read PacePro plans, because Garmin doesn’t share them with apps. It uses the timer, so turn off Auto Pause on race day.',
   '¿Kilómetros o millas?': 'Kilometres or miles?',
   'Lo que tengas puesto en el reloj. Los textos salen en español o en inglés.': 'Whichever your watch is set to. The text appears in English or Spanish.',
 
