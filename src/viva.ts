@@ -166,11 +166,19 @@ export async function arranca(contexto: WebGL2RenderingContext, modelo: Promise<
 
   eligeDatos(() => dibujada = 0);
 
+  // Con el vídeo en marcha y a la vista el reloj se queda quieto, para que el vídeo vaya fluido
+  const video = document.querySelector('video');
+  const viendoVideo = () => {
+    if (!video || video.paused || video.ended) return false;
+    const {top, bottom} = video.getBoundingClientRect();
+    return bottom > 0 && top < innerHeight;
+  };
+
   function cuadro(ahora: number) {
     if (!enMarcha) return;
     requestAnimationFrame(cuadro);
     const meta = posicion(), quieta = Math.abs(meta - t) < 1e-4 && ahora - empieza > 2500;
-    if (quieta && ahora - ultimo < 30) return; // en reposo basta con la mitad de fotogramas
+    if (quieta && (ahora - ultimo < 30 || viendoVideo())) return; // en reposo basta con la mitad de fotogramas
     ultimo = ahora;
     const dt = Math.max(0, Math.min(.1, (ahora - antes) / 1000)); // el primer fotograma puede llevar una hora anterior al arranque
     antes = ahora;

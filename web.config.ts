@@ -9,7 +9,7 @@ export const web = {
   tienda: null as string | null,
 
   /**
-   * Vídeo final. PENDIENTE: falta el render definitivo.
+   * Vídeo final. PENDIENTE: termina diciendo «Ya disponible», así que se pone a la vez que el enlace de la tienda.
    * Copia el .mp4 y su imagen de portada en `public/video/` y pon aquí sus rutas, por ejemplo '/video/jdata.mp4'.
    * Mientras sea `null`, la página no enseña la sección del vídeo.
    */
