@@ -1,4 +1,4 @@
-// Datos de ejemplo que enseña el reloj y la elección de "13 datos. Tú eliges."
+// Datos de ejemplo que enseña el reloj y la elección de "19 datos. Tú eliges."
 import {ingles} from './ingles';
 import {ETIQUETA, HUECOS_DE_FABRICA, type Dato, type Hueco} from './pantallas';
 
@@ -7,6 +7,7 @@ export const reloj = (seg: number) => {
   return h ? `${h}:${String(m).padStart(2, '0')}:${s}` : `${m}:${s}`;
 };
 const coma = (n: number) => ingles ? n.toFixed(2) : n.toFixed(2).replace('.', ',');
+const decimas = (n: number) => ingles ? n.toFixed(1) : n.toFixed(1).replace('.', ',');
 const RITMO = [292, 291, 289, 288, 288, 287, 286, 288, 290, 291, 289, 287];
 
 export function valores(seg: number, carrera = false): Record<Dato, string> {
@@ -16,6 +17,9 @@ export function valores(seg: number, carrera = false): Record<Dato, string> {
     tiempo: reloj((carrera ? 3120 : 2470) + k), ritmoVuelta: '4:41', distanciaVuelta: coma(.52 + seg / ritmo),
     tiempoVuelta: reloj(150 + k), cadencia: String(174 + k % 3), pulsoMedio: '151', pulsoMaximo: '176', calorias: String(612 + Math.floor(k / 6)),
     desnivel: '128', hora: '8:42',
+    // Las de una salida en bici
+    velocidad: decimas(32.4 + (290 - r) * .3), velocidadMedia: decimas(28.6), velocidadVuelta: decimas(30.1),
+    potencia: String(238 + (290 - r) * 3), potenciaMedia: '198', altitud: '645',
   };
 }
 
@@ -33,7 +37,7 @@ export function eligeDatos(cambia: () => void) {
     const dato = b.dataset.dato as Dato;
     elegido = true;
     huecos[actual().value as Hueco] = dato;
-    const hueco = actual().parentElement!.textContent!.trim(), enseña = `${valores(270)[dato]} ${ETIQUETA[dato]}`;
+    const hueco = actual().parentElement!.textContent!.trim(), enseña = `${valores(270)[dato]} ${ETIQUETA[dato].replace(/\.$/, '')}`;
     aviso.textContent = ingles ? `${hueco} slot: ${b.textContent}. The watch shows ${enseña}.` : `Hueco ${hueco.toLowerCase()}: ${b.textContent}. El reloj enseña ${enseña}.`;
     marca();
     cambia();

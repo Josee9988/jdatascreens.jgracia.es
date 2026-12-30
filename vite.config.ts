@@ -8,21 +8,21 @@ import {web} from './web.config.ts';
 
 const TIENDA = 'Connect IQ Store';
 
-/** Datos estructurados: la web, su autor y la app. Sin precio ni valoraciones hasta que existan. */
+/** Datos estructurados: la web, su autor y la app. La app es gratis. Sin valoraciones hasta que existan. */
 function datosEstructurados(ingles = false) {
   const t = (s: string) => ingles ? TEXTOS[s] : s, pagina = `${web.url}/${ingles ? 'en/' : ''}`;
   const autor = {'@id': 'https://jgracia.es/#person'};
   const app = (id: string, name: string, description: string, url: string | null) => ({
     '@type': 'SoftwareApplication', '@id': `${web.url}/#${id}`, name, description: t(description), url: pagina, inLanguage: ['es', 'en'],
     applicationCategory: 'SportsApplication', operatingSystem: 'Connect IQ', availableOnDevice: t('Relojes Garmin compatibles con la app'),
-    image: `${web.url}/fotos/compartir.jpg`, author: autor, ...(url && {installUrl: url}),
+    image: `${web.url}/fotos/compartir.jpg`, author: autor, ...(url && {installUrl: url, offers: {'@type': 'Offer', price: 0, priceCurrency: 'EUR'}}),
   });
   return JSON.stringify({
     '@context': 'https://schema.org',
     '@graph': [
       {'@type': 'Person', ...autor, name: 'Jose Gracia Berenguer', url: 'https://jgracia.es/'},
-      {'@type': 'WebSite', '@id': `${web.url}/#web`, url: `${web.url}/`, name: 'JData', inLanguage: ['es', 'en'], publisher: autor},
-      app('screens', 'JData Screens', 'Campo de datos para correr con ritmo, distancia, tiempo y pulso con su zona. Cuatro diseños: tres con huecos configurables y uno para el día de carrera, con el adelanto sobre la meta y el tiempo final previsto.', web.tienda),
+      {'@type': 'WebSite', '@id': `${web.url}/#web`, url: `${web.url}/`, name: 'JData', alternateName: 'JData Screens', inLanguage: ['es', 'en'], publisher: autor},
+      app('screens', 'JData Screens', 'Campo de datos para correr y para la bici con ritmo o velocidad, distancia, tiempo y pulso con su zona. Cuatro diseños: tres con huecos configurables y uno para el día de carrera, con el adelanto sobre la meta y el tiempo final previsto.', web.tienda),
     ],
   });
 }
@@ -51,23 +51,18 @@ function compacta(html: string, css: string, js: string) {
   return cambia(s, /<script type="module"[^>]*><\/script>/, `<script type="module">${js}</script>`);
 }
 
-/** Rellena index.html con web.config.ts: enlace de la tienda y sección del vídeo. La versión en inglés sale de la misma página, con i18n/en.ts. */
+/** Rellena index.html con web.config.ts: enlace de la tienda y botón del vídeo, en el pie. La versión en inglés sale de la misma página, con i18n/en.ts. */
 function configuracion(): Plugin {
   const enlace = (nombre: string, url: string | null) => url
     ? `<a class="boton" href="${url}">${nombre} en ${TIENDA}</a>`
     : `<a class="boton pendiente" role="link" aria-disabled="true" title="Aún no está disponible">${nombre} en ${TIENDA}</a>`;
-  const video = web.video && `
-    <section class="video" aria-label="Vídeo de presentación">
-      <video controls playsinline preload="none" poster="${web.video.portada}" width="1920" height="1080">
-        <source src="${web.video.src}" type="video/mp4">
-      </video>
-    </section>`;
+  const video = web.video && `<p><a class="ver" href="${web.video}" target="_blank" rel="noopener"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>Ver el vídeo</a></p>`;
   const enIngles = (html: string) => {
     if (!html.includes(datosEstructurados())) throw new Error('No encuentro los datos estructurados');
     return traduce(html.replace(datosEstructurados(), () => datosEstructurados(true)), web.url);
   };
   /** Textos que solo aparecen a veces o que van en los datos estructurados. */
-  const FUERA_DE_LA_PAGINA = new Set(Object.keys(TEXTOS).filter((t) => /^(Campo de datos|Relojes Garmin compatibles|Vídeo de|Aún no está|Ya disponible|Muy pronto)/.test(t)));
+  const FUERA_DE_LA_PAGINA = new Set(Object.keys(TEXTOS).filter((t) => /^(Campo de datos|Relojes Garmin compatibles|Ver el vídeo|Aún no está|Ya disponible|Muy pronto)/.test(t)));
   let tipos: Promise<unknown> | undefined;
   return {
     name: 'configuracion',

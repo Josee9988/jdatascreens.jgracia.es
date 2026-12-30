@@ -4,10 +4,10 @@
 
 export const TEXTOS: Record<string, string> = {
   // Cabecera del documento
-  'Pantallas de carrera para relojes Garmin | JData': 'Running data screens for Garmin watches | JData',
-  'Campo de datos para relojes Garmin: ritmo, distancia, tiempo y pulso con su zona, de un vistazo. Cuatro diseños: tres para entrenar y uno para competir.':
-    'Data field for Garmin watches: pace, distance, time and heart rate with its zone, at a glance. Four designs: three for training and one for race day.',
-  'JData: tu carrera, de un vistazo': 'JData: your run, at a glance',
+  'JData Screens: pantallas de datos para relojes Garmin': 'JData Screens: data screens for Garmin watches',
+  'Campo de datos para relojes Garmin, para correr y para la bici: ritmo o velocidad, distancia, tiempo y pulso con su zona. Cuatro diseños: tres para entrenar y uno para competir.':
+    'Data field for Garmin watches, for running and cycling: pace or speed, distance, time and heart rate with its zone. Four designs: three for training and one for race day.',
+  'JData Screens: tu carrera, de un vistazo': 'JData Screens: your run, at a glance',
   'Pantallas de carrera para relojes Garmin. Ritmo, distancia, tiempo y pulso con su zona, todo a la vez.':
     'Running data screens for Garmin watches. Pace, distance, time and heart rate with its zone, all at once.',
   'Reloj con la pantalla Arco de JData: distancia, ritmo, tiempo y pulso en zona 3': 'Watch showing JData’s Arc screen: distance, pace, time and heart rate in zone 3',
@@ -66,11 +66,11 @@ export const TEXTOS: Record<string, string> = {
   'En pantalla: cinco calles curvas a la izquierda, una por zona, y a la derecha el pulso, el ritmo actual en grande, el ritmo medio, el tiempo y la distancia.':
     'On screen: five curved lanes on the left, one per zone, and on the right heart rate, a large current pace, average pace, time and distance.',
 
-  // 13 datos
-  '13 datos.': '13 metrics.',
+  // 19 datos
+  '19 datos.': '19 metrics.',
   'Tú eliges.': 'You choose.',
-  'Cuatro huecos para lo que quieras ver en Arco, Marea y Calles. El pulso no se mueve de su sitio.':
-    'Four slots for whatever you want to see in Arc, Tide and Lanes. Heart rate always stays put.',
+  'Cuatro huecos para lo que quieras ver en Arco, Marea y Calles. En la bici, el ritmo pasa solo a velocidad.':
+    'Four slots for whatever you want to see in Arc, Tide and Lanes. On the bike, pace turns into speed by itself.',
   'Hueco': 'Slot',
   'Grande': 'Big',
   'Izquierda': 'Left',
@@ -86,17 +86,23 @@ export const TEXTOS: Record<string, string> = {
   'Calorías': 'Calories',
   'Desnivel subido': 'Total ascent',
   'Hora': 'Time of day',
+  'Velocidad actual': 'Current speed',
+  'Velocidad media': 'Average speed',
+  'Velocidad de vuelta': 'Lap speed',
+  'Potencia actual': 'Current power',
+  'Potencia media': 'Average power',
+  'Altitud': 'Altitude',
   'Pantalla Arco con los datos elegidos': 'Arc screen with the selected data',
 
   // Vídeo y final
-  'Vídeo de presentación': 'Launch video, in Spanish',
+  'Ver el vídeo': 'Watch the video (in Spanish)',
   'Reloj de frente con la pantalla Carrera: ritmo 4:12, adelanto de 24 segundos y tiempo final previsto de 1:29:19':
     'Watch facing forward with the Race day screen: pace 4:12, 24 seconds ahead and an expected finish time of 1:29:19',
   'Logo de JData': 'JData logo',
   'Ya disponible en Connect IQ Store': 'Now available on Connect&nbsp;IQ&nbsp;Store',
   'Muy pronto en Connect IQ Store': 'Coming soon to Connect&nbsp;IQ&nbsp;Store',
-  'Cuatro diseños: tres para entrenar y uno para el día de carrera.':
-    'Four designs: three for training and one for race day.',
+  'Cuatro diseños: tres para entrenar y uno para el día de carrera. Gratis.':
+    'Four designs: three for training and one for race day. Free.',
   'JData Screens en Connect IQ Store': 'JData Screens on Connect IQ Store',
   'Aún no está disponible': 'Not available yet',
 
@@ -137,14 +143,30 @@ export const TEXTOS: Record<string, string> = {
   '¿En qué relojes funciona?': 'Which watches does it work on?',
   'En los Forerunner 165, 255, 265, 570, 955, 965 y 970, fēnix 7, 8 y 9, Venu 2, 3 y 4, vívoactive 5 y 6 y otros Garmin. No en todos: la ficha de la tienda te dice si el tuyo es compatible.':
     'Forerunner&nbsp;165, 255, 265, 570, 955, 965 and 970, fēnix&nbsp;7, 8 and 9, Venu&nbsp;2, 3 and 4, vívoactive&nbsp;5 and 6, and other Garmin watches. Not all of them: the store page tells you if yours is compatible.',
+  'Ver todos los relojes': 'See all the watches',
+  'Forerunner 70, 165, 170, 245 Music, 255, 265, 570, 645 Music, 745, 945, 955, 965 y 970': 'Forerunner 70, 165, 170, 245 Music, 255, 265, 570, 645 Music, 745, 945, 955, 965 and 970',
+  'fēnix 5 Plus, 5X, 6 Pro, 7, 8, 9 y E': 'fēnix 5 Plus, 5X, 6 Pro, 7, 8, 9 and E',
+  'epix (Gen 2) y epix Pro': 'epix (Gen 2) and epix Pro',
+  'Enduro 2, 3 y 4': 'Enduro 2, 3 and 4',
+  'Venu 2, 3, 4, Sq 2 y X1': 'Venu 2, 3, 4, Sq 2 and X1',
+  'vívoactive 5 y 6': 'vívoactive 5 and 6',
+  'Instinct 3 AMOLED y Crossover AMOLED': 'Instinct 3 AMOLED and Crossover AMOLED',
+  'MARQ, las tres generaciones': 'MARQ, all three generations',
+  'Descent G2, Mk1, Mk2 y Mk3': 'Descent G2, Mk1, Mk2 and Mk3',
+  'D2 Air X10, Air X15, Delta, Mach 1 y Mach 2': 'D2 Air X10, Air X15, Delta, Mach 1 and Mach 2',
+  'Approach S50, S62, S70 y S72': 'Approach S50, S62, S70 and S72',
+  'quatix y tactix que comparten modelo con los de arriba': 'quatix and tactix watches that share a model with the ones above',
   '¿Puedo llevar dos diseños a la vez?': 'Can I use two designs at once?',
   'No. El diseño se elige en los ajustes, antes de pulsar START, y es el mismo en todas las pantallas donde pongas el campo.':
     'No. You choose the design in the settings before you press START, and it’s the same on every screen where you add the field.',
   '¿Cómo la pongo en el reloj?': 'How do I add it to my watch?',
   'Es un campo de datos de Connect IQ. Instálalo y, en las pantallas de datos de Correr, añade una con un solo campo: JData Screens.':
     'It’s a Connect&nbsp;IQ data field. Install it and, in the data screens of your Run activity, add one with a single field: JData Screens.',
+  '¿Sirve para la bici?': 'Does it work for cycling?',
+  'Sí. Añádela también en tu actividad de ciclismo: el ritmo pasa solo a km/h o mph, la cadencia a rpm y el pulso usa tus zonas de ciclismo. Con un potenciómetro, también puedes ver los vatios, aunque no todos los relojes los dan a las apps. En relojes antiguos, como el fēnix 5X, quizá tengas que elegir tú los datos de velocidad.':
+    'Yes. Add it to your cycling activity too: pace turns into km/h or mph by itself, cadence into rpm, and heart rate uses your cycling zones. With a power meter, you can see your watts too, although not every watch shares them with apps. On older watches, such as the fēnix&nbsp;5X, you may have to choose the speed data yourself.',
   '¿Qué zonas de pulso usa?': 'Which heart rate zones does it use?',
-  'Las tuyas: las zonas de carrera que ya tienes en el reloj.': 'Yours: the running zones already set on your watch.',
+  'Las tuyas: las que ya tienes en el reloj para correr y, en la bici, las de ciclismo.': 'Yours: the ones already set on your watch for running and, on the bike, for cycling.',
   '¿Cómo calcula Carrera el adelanto?': 'How does Race day work out if I’m ahead?',
   'Te compara con un ritmo constante hacia tu objetivo. No lee los planes de PacePro, porque Garmin no los comparte con las apps. Cuenta el tiempo del cronómetro: si compites, quita la pausa automática.':
     'It compares you with an even pace to your goal. It doesn’t read PacePro plans, because Garmin doesn’t share them with apps. It uses the timer, so turn off Auto Pause on race day.',
@@ -158,10 +180,12 @@ export const TEXTOS: Record<string, string> = {
   '. Proyecto independiente, sin relación con Garmin.': '. An independent project, not affiliated with Garmin.',
   'Letra basada en Saira Extra Condensed, con': 'Typeface based on Saira Extra Condensed, under the',
   'licencia OFL': 'OFL licence',
+  '. El 3D usa Three.js y meshoptimizer, con': '. The 3D uses Three.js and meshoptimizer, under the',
+  'licencia MIT': 'MIT licence',
 
   // Datos estructurados (vite.config.ts)
-  'Campo de datos para correr con ritmo, distancia, tiempo y pulso con su zona. Cuatro diseños: tres con huecos configurables y uno para el día de carrera, con el adelanto sobre la meta y el tiempo final previsto.':
-    'Data field for running with pace, distance, time and heart rate with its zone. Four designs: three with configurable slots and one for race day, with time ahead of goal and expected finish time.',
+  'Campo de datos para correr y para la bici con ritmo o velocidad, distancia, tiempo y pulso con su zona. Cuatro diseños: tres con huecos configurables y uno para el día de carrera, con el adelanto sobre la meta y el tiempo final previsto.':
+    'Data field for running and cycling with pace or speed, distance, time and heart rate with its zone. Four designs: three with configurable slots and one for race day, with time ahead of goal and expected finish time.',
   'Relojes Garmin compatibles con la app': 'Garmin watches supported by the app',
 };
 

@@ -1,11 +1,11 @@
 # JData
 
-> JData Screens: a full-screen running data field for Garmin watches with four designs, by Jose Gracia (https://jgracia.es). The website and the data field are in Spanish and English.
+> JData Screens: a full-screen running and cycling data field for Garmin watches with four designs, by Jose Gracia (https://jgracia.es). The website and the data field are in Spanish and English.
 
 ## Training designs: Arco (Arc), Marea (Tide) and Calles (Lanes)
 - Show current pace, average pace, distance, time, heart rate and heart rate zone at the same time.
 - Arc: zones on an arc. Tide: zones rise along both edges. Lanes: one track lane per zone.
-- Four configurable slots and 13 fields: pace, average pace, distance, time, lap pace, lap distance, lap time, cadence, average heart rate, maximum heart rate, calories, total ascent and time of day. Heart rate is always visible.
+- Four configurable slots and 19 fields: pace, average pace, distance, time, lap pace, lap distance, lap time, cadence, average heart rate, maximum heart rate, calories, total ascent, time of day, speed, average speed, lap speed, power, average power and altitude. Power needs a sensor, or a watch that measures it, and a watch that shares it with apps; otherwise it shows 0. Heart rate is always visible.
 
 ## Race design: Carrera (Race day)
 - Adds time ahead of the goal, a gauge for it and the expected finish time.
@@ -13,9 +13,10 @@
 
 ## Common
 - The design is chosen in the settings before starting the activity and is the same on every data screen that uses the field.
-- Works on Forerunner 165, 255, 265, 570, 955, 965 and 970, fēnix 7, 8 and 9, Venu 2, 3 and 4, vívoactive 5 and 6, and other Garmin watches, but not on every watch that runs Connect IQ apps. The store page lists the compatible ones.
+- Works on Forerunner 165, 255, 265, 570, 955, 965 and 970, fēnix 7, 8 and 9, Venu 2, 3 and 4, vívoactive 5 and 6, and other Garmin watches, but not on every watch that runs Connect IQ apps. All the compatible ones: Forerunner 70, 165, 170, 245 Music, 255, 265, 570, 645 Music, 745, 945, 955, 965 and 970; fēnix 5 Plus, 5X, 6 Pro, 7, 8, 9 and E; epix (Gen 2) and epix Pro; Enduro 2, 3 and 4; Venu 2, 3, 4, Sq 2 and X1; vívoactive 5 and 6; Instinct 3 AMOLED and Crossover AMOLED; MARQ, all three generations; Descent G2, Mk1, Mk2 and Mk3; D2 Air X10, Air X15, Delta, Mach 1 and Mach 2; Approach S50, S62, S70 and S72; quatix and tactix watches that share a model with the ones above.
 - Set up on the watch before starting the activity: open Run, hold UP, open the activity settings, then Connect IQ Fields.
-- Uses the runner's own running heart rate zones. Kilometres or miles, following the watch settings.
+- In cycling activities pace turns into speed (km/h or mph), cadence into rpm, and the cycling heart rate zones are used. A few older watches (Connect IQ before 3.2) need the speed fields chosen by hand.
+- Uses the athlete's own running heart rate zones. Kilometres or miles, following the watch settings.
 - Not affiliated with Garmin.
 
 ## Pages

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Pantallas de carrera para relojes Garmin | JData</title>
-  <meta name="description" content="Campo de datos para relojes Garmin: ritmo, distancia, tiempo y pulso con su zona, de un vistazo. Cuatro diseños: tres para entrenar y uno para competir.">
+  <title>JData Screens: pantallas de datos para relojes Garmin</title>
+  <meta name="description" content="Campo de datos para relojes Garmin, para correr y para la bici: ritmo o velocidad, distancia, tiempo y pulso con su zona. Cuatro diseños: tres para entrenar y uno para competir.">
   <meta name="author" content="Jose Gracia Berenguer">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#04070d">
@@ -24,7 +24,7 @@
   <meta property="og:site_name" content="JData">
   <meta property="og:locale" content="es_ES">
   <meta property="og:locale:alternate" content="en_GB">
-  <meta property="og:title" content="JData: tu carrera, de un vistazo">
+  <meta property="og:title" content="JData Screens: tu carrera, de un vistazo">
   <meta property="og:description" content="Pantallas de carrera para relojes Garmin. Ritmo, distancia, tiempo y pulso con su zona, todo a la vez.">
   <meta property="og:image" content="%WEB%/fotos/compartir.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -167,8 +167,8 @@
 
     <section class="escena lateral" id="datos" aria-labelledby="t-datos">
       <div class="fijo">
-        <h2 id="t-datos">13 datos. <span class="zona">Tú eliges.</span></h2>
-        <p>Cuatro huecos para lo que quieras ver en Arco, Marea y Calles. El pulso no se mueve de su sitio.</p>
+        <h2 id="t-datos">19 datos. <span class="zona">Tú eliges.</span></h2>
+        <p>Cuatro huecos para lo que quieras ver en Arco, Marea y Calles. En la bici, el ritmo pasa solo a velocidad.</p>
         <fieldset class="huecos">
           <legend>Hueco</legend>
           <label><input type="radio" name="hueco" value="grande" checked>Grande</label>
@@ -190,13 +190,17 @@
           <button type="button" data-dato="calorias">Calorías</button>
           <button type="button" data-dato="desnivel">Desnivel subido</button>
           <button type="button" data-dato="hora">Hora</button>
+          <button type="button" data-dato="velocidad">Velocidad actual</button>
+          <button type="button" data-dato="velocidadMedia">Velocidad media</button>
+          <button type="button" data-dato="velocidadVuelta">Velocidad de vuelta</button>
+          <button type="button" data-dato="potencia">Potencia actual</button>
+          <button type="button" data-dato="potenciaMedia">Potencia media</button>
+          <button type="button" data-dato="altitud">Altitud</button>
         </div>
         <p id="aviso" class="oculto" role="status"></p>
         <canvas id="esfera" class="esfera" width="1024" height="1024" role="img" aria-label="Pantalla Arco con los datos elegidos"></canvas>
       </div>
     </section>
-
-    <!-- video -->
 
     <section class="escena lateral final" id="final" aria-labelledby="t-final">
       <div class="fijo">
@@ -213,7 +217,7 @@
         </svg>
         <h2 id="t-final"><!-- titular --></h2>
         <div class="apps">
-          <div><p>Cuatro diseños: tres para entrenar y uno para el día de carrera.</p><!-- tienda --></div>
+          <div><p>Cuatro diseños: tres para entrenar y uno para el día de carrera. Gratis.</p><!-- tienda --></div>
         </div>
       </div>
     </section>
@@ -281,6 +285,23 @@
         <div>
           <h3>¿En qué relojes funciona?</h3>
           <p>En los Forerunner&nbsp;165, 255, 265, 570, 955, 965 y 970, fēnix&nbsp;7, 8 y 9, Venu&nbsp;2, 3 y 4, vívoactive&nbsp;5 y 6 y otros Garmin. No en todos: la ficha de la tienda te dice si el tuyo es compatible.</p>
+          <details>
+            <summary>Ver todos los relojes</summary>
+            <ul>
+              <li>Forerunner 70, 165, 170, 245 Music, 255, 265, 570, 645 Music, 745, 945, 955, 965 y 970</li>
+              <li>fēnix 5 Plus, 5X, 6 Pro, 7, 8, 9 y E</li>
+              <li>epix (Gen 2) y epix Pro</li>
+              <li>Enduro 2, 3 y 4</li>
+              <li>Venu 2, 3, 4, Sq 2 y X1</li>
+              <li>vívoactive 5 y 6</li>
+              <li>Instinct 3 AMOLED y Crossover AMOLED</li>
+              <li>MARQ, las tres generaciones</li>
+              <li>Descent G2, Mk1, Mk2 y Mk3</li>
+              <li>D2 Air X10, Air X15, Delta, Mach 1 y Mach 2</li>
+              <li>Approach S50, S62, S70 y S72</li>
+              <li>quatix y tactix que comparten modelo con los de arriba</li>
+            </ul>
+          </details>
         </div>
         <div>
           <h3>¿Puedo llevar dos diseños a la vez?</h3>
@@ -291,8 +312,12 @@
           <p>Es un campo de datos de Connect&nbsp;IQ. Instálalo y, en las pantallas de datos de Correr, añade una con un solo campo: JData Screens.</p>
         </div>
         <div>
+          <h3>¿Sirve para la bici?</h3>
+          <p>Sí. Añádela también en tu actividad de ciclismo: el ritmo pasa solo a km/h o mph, la cadencia a rpm y el pulso usa tus zonas de ciclismo. Con un potenciómetro, también puedes ver los vatios, aunque no todos los relojes los dan a las apps. En relojes antiguos, como el fēnix&nbsp;5X, quizá tengas que elegir tú los datos de velocidad.</p>
+        </div>
+        <div>
           <h3>¿Qué zonas de pulso usa?</h3>
-          <p>Las tuyas: las zonas de carrera que ya tienes en el reloj.</p>
+          <p>Las tuyas: las que ya tienes en el reloj para correr y, en la bici, las de ciclismo.</p>
         </div>
         <div>
           <h3>¿Cómo calcula Carrera el adelanto?</h3>
@@ -313,8 +338,9 @@
     </div>
   </main>
   <footer class="pie">
+    <!-- video -->
     <p>Hecho por <a href="https://jgracia.es" rel="author">Jose Gracia</a>. Proyecto independiente, sin relación con Garmin.</p>
-    <p>Letra basada en Saira Extra Condensed, con <a href="/fuentes/OFL.txt">licencia OFL</a>.</p>
+    <p>Letra basada en Saira Extra Condensed, con <a href="/fuentes/OFL.txt">licencia OFL</a>. El 3D usa Three.js y meshoptimizer, con <a href="/licencias.txt">licencia MIT</a>.</p>
   </footer>
   <script type="module" src="/src/main.ts"></script>
 </body>

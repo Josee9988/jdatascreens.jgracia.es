@@ -10,18 +10,22 @@ const BLANCO = '#ffffff', NEGRO = '#000000', GRIS = '#cfd4da';
 export type Diseno = 'arco' | 'marea' | 'calles' | 'carrera';
 export type Hueco = 'grande' | 'izquierda' | 'derecha' | 'pequeno';
 export type Dato = 'ritmo' | 'medio' | 'distancia' | 'tiempo' | 'ritmoVuelta' | 'distanciaVuelta' | 'tiempoVuelta'
-  | 'cadencia' | 'pulsoMedio' | 'pulsoMaximo' | 'calorias' | 'desnivel' | 'hora';
+  | 'cadencia' | 'pulsoMedio' | 'pulsoMaximo' | 'calorias' | 'desnivel' | 'hora'
+  | 'velocidad' | 'velocidadMedia' | 'velocidadVuelta'
+  | 'potencia' | 'potenciaMedia' | 'altitud';
 export type Parte = Hueco | 'pulso' | 'zona' | 'adelanto' | 'indicador' | 'final';
 
 /** Etiqueta corta que enseña el reloj junto a cada dato: la misma que en la app, en cada idioma. */
 export const ETIQUETA: Record<Dato, string> = ingles ? {
   ritmo: 'pace', medio: 'avg', distancia: 'km', tiempo: 'time', ritmoVuelta: 'lap', distanciaVuelta: 'lap km',
   tiempoVuelta: 'lap time', cadencia: 'spm', pulsoMedio: 'avg HR', pulsoMaximo: 'max HR', calorias: 'kcal',
-  desnivel: 'm climb', hora: 'clock',
+  desnivel: 'm climb', hora: 'clock', velocidad: 'km/h', velocidadMedia: 'avg', velocidadVuelta: 'lap',
+  potencia: 'W', potenciaMedia: 'avg W', altitud: 'm alt.',
 } : {
   ritmo: 'ritmo', medio: 'medio', distancia: 'km', tiempo: 'tiempo', ritmoVuelta: 'vuelta', distanciaVuelta: 'km vuelta',
   tiempoVuelta: 't. vuelta', cadencia: 'ppm', pulsoMedio: 'pulso med.', pulsoMaximo: 'pulso máx.', calorias: 'kcal',
-  desnivel: 'm subida', hora: 'hora',
+  desnivel: 'm subida', hora: 'hora', velocidad: 'km/h', velocidadMedia: 'media', velocidadVuelta: 'vuelta',
+  potencia: 'W', potenciaMedia: 'W media', altitud: 'm alt.',
 };
 export const HUECOS_DE_FABRICA: Record<Hueco, Dato> = {grande: 'ritmo', izquierda: 'medio', derecha: 'tiempo', pequeno: 'distancia'};
 
@@ -44,6 +48,7 @@ export interface Estado {
 export const zonaDe = (p: number) => Math.min(4, Math.max(0, Math.floor(p * 5)));
 export const ppm = (p: number) => String(Math.round(95 + 95 * p));
 const rad = Math.PI / 180;
+type Ancla = 'left' | 'center' | 'right';
 
 /** Ángulo, en grados, de la etiqueta de zona de cada diseño. */
 export function anguloZona(d: Diseno, p: number): number {
@@ -106,15 +111,21 @@ class Lienzo {
     return this.c.measureText(s).width;
   }
 
-  texto(x: number, y: number, px: number, s: string, color = BLANCO, ancla: CanvasTextAlign = 'center', negrita = true) {
+  texto(x: number, y: number, px: number, s: string, color = BLANCO, ancla: Ancla = 'center', negrita = true) {
     this.fuente(px, negrita);
     this.c.fillStyle = color;
-    this.c.textAlign = ancla;
-    this.c.fillText(s, x, y);
-    return this.c.measureText(s).width;
+    this.c.textAlign = 'left';
+    const ancho = this.c.measureText(s).width, sube = px * (px < 114 ? .08 : .055);
+    let izquierda = x - (ancla === 'center' ? ancho / 2 : ancla === 'right' ? ancho : 0);
+    // La coma de los decimales va un poco más alta, como en la app, para no tocar lo de debajo
+    for (const trozo of s.split(/(,)/)) {
+      this.c.fillText(trozo, izquierda, trozo === ',' ? y - sube : y);
+      izquierda += this.c.measureText(trozo).width;
+    }
+    return ancho;
   }
 
-  rotulo(x: number, y: number, s: string, px = 26, ancla: CanvasTextAlign = 'center') {
+  rotulo(x: number, y: number, s: string, px = 26, ancla: Ancla = 'center') {
     this.texto(x, y, px, s, GRIS, ancla, false);
   }
 
@@ -198,6 +209,7 @@ function arco(s: Lienzo, e: Estado) {
   s.conUnidad(180, 88, 54, v[h.pequeno], ETIQUETA[h.pequeno], 28);
   s.parte('grande');
   if (h.grande === 'ritmo') s.texto(180, 195, 140, v.ritmo);
+  else if (h.grande === 'velocidad') s.texto(180, 195, 140, v.velocidad);
   else {
     s.rotulo(180, 117, ETIQUETA[h.grande]);
     s.texto(180, 195, 100, v[h.grande]);
