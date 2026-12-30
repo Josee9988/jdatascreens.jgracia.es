@@ -3,12 +3,16 @@
 Web de presentación de **JData Screens**, una app de pantallas de carrera para relojes Garmin con cuatro diseños: Arco, Carrera, Marea y Calles.
 Un reloj en 3D gira con el scroll y enseña cada pantalla, con los datos en movimiento.
 
+- ⌚ **App en Garmin:** [JData Screens en Connect IQ Store](https://apps.garmin.com/apps/0a33ac42-b209-4846-89e3-9a645efedaa9) (en revisión: el enlace se abre cuando Garmin la apruebe)
+- ▶️ **Vídeo:** [vídeo de presentación](https://youtu.be/yMtDBXO7_Ew)
+- 🌐 **Web:** [jdatascreens.jgracia.es](https://jdatascreens.jgracia.es)
+
 Hecha con [Vite](https://vite.dev), [Three.js](https://threejs.org) y TypeScript. Es estática, sin CDN ni rastreadores. Está en español (`/`) y en inglés (`/en/`); nadie va al inglés sin elegirlo.
 
-## Antes de publicar
+## Enlace de la tienda y vídeo
 
-Todo lo pendiente está en [`web.config.ts`](web.config.ts): el enlace de Connect IQ Store y el vídeo que dice «Ya disponible».
-Mientras el enlace sea `null`, la página dice «Muy pronto», el botón sale desactivado y `npm run build` lo avisa.
+Los dos están en [`web.config.ts`](web.config.ts).
+Con el enlace en `null`, la página dice «Muy pronto», el botón sale desactivado y `npm run build` lo avisa.
 
 ## Comandos
 
