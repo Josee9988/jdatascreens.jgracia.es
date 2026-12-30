@@ -10,7 +10,8 @@ export function seccionActual() {
 /** Selector ES / EN: guarda la elección y abre el otro idioma por la misma sección. */
 export function selectorDeIdioma() {
   const enlaces = [...document.querySelectorAll<HTMLAnchorElement>('.idiomas a')];
-  enlaces.forEach((a) => a.addEventListener('click', () => {
+  // «auxclick» es el botón central, que abre otra pestaña
+  for (const clic of ['click', 'auxclick']) enlaces.forEach((a) => a.addEventListener(clic, () => {
     try {
       localStorage.setItem('idioma', a.lang);
     } catch { /* sin almacenamiento, el enlace funciona igual */ }

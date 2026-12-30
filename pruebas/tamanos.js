@@ -2,6 +2,7 @@
  * Revisa el reparto de la página en muchos tamaños de ventana. Con `npm start` en marcha, en la consola del navegador:
  *   (await import('/pruebas/tamanos.js')).revisa()                    // en español
  *   (await import('/pruebas/tamanos.js')).revisa(undefined, '/en/')   // en inglés
+ *   (await import('/pruebas/tamanos.js')).revisaFotos()               // la versión con fotos
  * Devuelve la lista de fallos: texto sobre la esfera, fuera de la ventana o encima de otro texto.
  */
 export const TAMANOS = [
@@ -69,4 +70,39 @@ export async function revisa(tamanos = TAMANOS, ruta = '/') {
   }
   marco.remove();
   return {fallos, resumen};
+}
+
+/** La versión con fotos: que ningún texto pise la esfera de los datos ni otro texto, ni se salga por los lados. */
+export async function revisaFotos(tamanos = TAMANOS, ruta = '/') {
+  const fallos = [];
+  const marco = document.createElement('iframe'), mide = ([w, h]) => marco.style.cssText = `position:fixed;inset:0 auto auto 0;z-index:99;border:0;width:${w}px;height:${h}px`;
+  mide(tamanos[0]);
+  marco.src = `${ruta}?sin3d`;
+  document.body.append(marco);
+  await new Promise((r) => marco.onload = r);
+  const win = marco.contentWindow, doc = marco.contentDocument;
+  await espera(800);
+  for (const [w, h] of tamanos) {
+    mide([w, h]);
+    await espera(60);
+    for (const id of ['inicio', 'arco', 'carrera', 'marea', 'calles', 'datos', 'final']) {
+      const s = doc.getElementById(id), donde = `${w}x${h} ${id}`;
+      win.scrollTo({top: s.offsetTop, behavior: 'instant'});
+      const textos = rectangulos(doc, s), r = id === 'datos' && doc.getElementById('esfera').getBoundingClientRect();
+      const barra = Math.max(...textos.filter((t) => t.barra).map((t) => t.b));
+      if (r && r.top < barra - 1) fallos.push(`${donde}: la esfera queda bajo la cabecera`);
+      for (const a of textos) {
+        if (a.l < -1 || a.r > w + 1) fallos.push(`${donde}: "${a.nombre}" se sale`);
+        if (r && Math.min(a.r, r.right) - Math.max(a.l, r.left) > 1 && Math.min(a.b, r.bottom) - Math.max(a.t, r.top) > 1) fallos.push(`${donde}: "${a.nombre}" pisa la esfera`);
+        for (const b of textos) {
+          if (a === b || textos.indexOf(a) > textos.indexOf(b) || a.barra && b.barra) continue;
+          const x = Math.min(a.r, b.r) - Math.max(a.l, b.l), y = Math.min(a.b, b.b) - Math.max(a.t, b.t);
+          if (x > 1 && y > 4) fallos.push(`${donde}: "${a.nombre}" pisa "${b.nombre}" ${Math.round(x)}x${Math.round(y)}`);
+        }
+      }
+    }
+    if (doc.documentElement.scrollWidth > w) fallos.push(`${w}x${h}: scroll horizontal`);
+  }
+  marco.remove();
+  return fallos;
 }
