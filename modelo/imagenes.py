@@ -53,10 +53,14 @@ def convierte(fotos, destino, lineas):
     for x, y, px, peso, color, s in ((126, 640, 250, "Bold", "#fff", lineas[0]), (126, 868, 250, "Bold", "#3ddc84", lineas[1]),
                                      (132, 1010, 84, "Medium", "#cfd4da", lineas[2]), (132, 1108, 84, "Medium", "#cfd4da", lineas[3])):
         d.text((x, y), s, font=letra(px, peso), fill=color, anchor="ls")
-    im.resize((1200, 630), Image.LANCZOS).save(destino / "compartir.jpg", quality=88, optimize=True)
+    im.resize((1200, 630), Image.LANCZOS).save(destino / "portada.jpg", quality=88, optimize=True)
 
 convierte(fotos, publica / "fotos", ("Tu carrera,", "de un vistazo.", "Pantallas de carrera para", "relojes Garmin"))
 convierte(fotos_en, publica / "fotos/en", ("Your run,", "at a glance.", "Running data screens", "for Garmin watches"))
+
+# En español se comparte la portada del vídeo de YouTube
+portada = Image.open(pathlib.Path(__file__).with_name("portada-youtube.jpg")).convert("RGB")
+portada.crop((0, 66, 1920, 1074)).resize((1200, 630), Image.LANCZOS).save(publica / "fotos/portada.jpg", quality=88, optimize=True)
 
 for nombre, n in (("apple-touch-icon", 180), ("favicon-96", 96)):
     g = Image.new("RGB", (960, 960), "#000")

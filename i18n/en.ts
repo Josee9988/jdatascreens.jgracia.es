@@ -10,7 +10,7 @@ export const TEXTOS: Record<string, string> = {
   'JData Screens: tu carrera, de un vistazo': 'JData Screens: your run, at a glance',
   'Pantallas de carrera para relojes Garmin. Ritmo, distancia, tiempo y pulso con su zona, todo a la vez.':
     'Running data screens for Garmin watches. Pace, distance, time and heart rate with its zone, all at once.',
-  'Reloj con la pantalla Arco de JData: distancia, ritmo, tiempo y pulso en zona 3': 'Watch showing JData’s Arc screen: distance, pace, time and heart rate in zone 3',
+  'Reloj con la pantalla Arco de JData: distancia, ritmo, tiempo y pulso en zona 4': 'Watch showing JData’s Arc screen: distance, pace, time and heart rate in zone 3',
 
   // Barra
   'Saltar al contenido': 'Skip to content',
