@@ -3,7 +3,7 @@
 Web de presentación de **JData Screens**, una app de pantallas de carrera para relojes Garmin con cuatro diseños: Arco, Carrera, Marea y Calles.
 Un reloj en 3D gira con el scroll y enseña cada pantalla, con los datos en movimiento.
 
-- ⌚ **App en Garmin:** [JData Screens en Connect IQ Store](https://apps.garmin.com/apps/0a33ac42-b209-4846-89e3-9a645efedaa9) (en revisión: el enlace se abre cuando Garmin la apruebe)
+- ⌚ **App en Garmin:** [JData Screens en Connect IQ Store](https://apps.garmin.com/apps/0a33ac42-b209-4846-89e3-9a645efedaa9)
 - ▶️ **Vídeo:** [vídeo de presentación](https://youtu.be/yMtDBXO7_Ew)
 - 🌐 **Web:** [jdatascreens.jgracia.es](https://jdatascreens.jgracia.es)
 
